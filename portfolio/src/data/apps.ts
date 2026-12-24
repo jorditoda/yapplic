@@ -38,6 +38,8 @@ export interface App {
   screenshot: ImageMetadata;
   /** Colour field behind the app, on the board and beside its details */
   color: string;
+  /** Second colour, behind the app's text; black text and the store badges sit on it */
+  tint: string;
 }
 
 /** Array order is page order. */
@@ -63,6 +65,7 @@ export const apps: App[] = [
     icon: dosiIcon,
     screenshot: dosiScreen,
     color: "#FF8A3D",
+    tint: "#FFC08F",
   },
   {
     id: "rally-hud",
@@ -85,6 +88,7 @@ export const apps: App[] = [
     icon: rallyHudIcon,
     screenshot: rallyHudScreen,
     color: "#0C1430",
+    tint: "#3DD6FF",
   },
   {
     id: "sad-trombone",
@@ -107,6 +111,7 @@ export const apps: App[] = [
     icon: sadTromboneIcon,
     screenshot: sadTromboneScreen,
     color: "#FFC93C",
+    tint: "#FFE487",
   },
   {
     id: "pointerpointer",
@@ -123,12 +128,11 @@ export const apps: App[] = [
       ca: "Un joc de fotos absurd: busca el punt més difícil de la pantalla i troba qui assenyala el teu dit.",
     },
     platforms: ["ios", "android"],
-    appStore: "https://apps.apple.com/us/app/pointer-pointer/id6743094753",
-    playStore: "https://play.google.com/store/apps/details?id=com.yapplic.pointer_pointer",
-    link: "https://pointerpointer.yapplic.com",
+    // Removed from both stores. Its landing page only offers downloads, so it is not linked either.
     icon: pointerPointerIcon,
     screenshot: pointerPointerScreen,
     color: "#74B4F2",
+    tint: "#B5DAFF",
   },
   {
     id: "hold-king",
@@ -150,6 +154,7 @@ export const apps: App[] = [
     icon: holdKingIcon,
     screenshot: holdKingScreen,
     color: "#FFD3CF",
+    tint: "#FF6B66",
   },
   {
     id: "like-this",
@@ -172,6 +177,7 @@ export const apps: App[] = [
     icon: likeThisIcon,
     screenshot: likeThisScreen,
     color: "#C9BBF7",
+    tint: "#E4DBFF",
   },
   {
     id: "vintage-counter",
@@ -193,5 +199,6 @@ export const apps: App[] = [
     icon: vintageCounterIcon,
     screenshot: vintageCounterScreen,
     color: "#4A3B2C",
+    tint: "#E8BC7E",
   },
 ];

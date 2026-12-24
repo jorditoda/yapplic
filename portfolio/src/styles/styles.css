@@ -5,6 +5,8 @@
   --muted: #55555c;
   --line: #d9d9de;
   --invert: #ffffff;
+  --hero: #ff6b66;
+  --hero-text: #000000;
   --gutter: clamp(1rem, 4vw, 4rem);
   --font: "Onest Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --display: "Anybody Variable", "Arial Black", Arial, sans-serif;
@@ -19,6 +21,8 @@
     --muted: #b4b4bd;
     --line: #38383f;
     --invert: #000000;
+    --hero: #000000;
+    --hero-text: #ff8a85;
   }
 }
 
@@ -28,6 +32,8 @@
   --muted: #b4b4bd;
   --line: #38383f;
   --invert: #000000;
+  --hero: #000000;
+  --hero-text: #ff8a85;
 }
 
 *, *::before, *::after { box-sizing: border-box; }

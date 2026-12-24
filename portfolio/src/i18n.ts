@@ -28,6 +28,7 @@ export const localeSwitchLabels: Record<Locale, string> = {
 };
 
 const en = {
+  "app.retired": "No longer in the stores",
   "toy.lead": "Each one does a single thing. Try them right here.",
   "toy.trombone": "Tap the cat",
   "toy.pointer": "Move, or tap anywhere",
@@ -92,6 +93,7 @@ const en = {
 type Dictionary = typeof en;
 
 const es: Dictionary = {
+  "app.retired": "Ya no está en las tiendas",
   "toy.lead": "Cada una hace una sola cosa. Pruébalas aquí mismo.",
   "toy.trombone": "Toca el gato",
   "toy.pointer": "Muévete o toca donde quieras",
@@ -154,6 +156,7 @@ const es: Dictionary = {
 };
 
 const ca: Dictionary = {
+  "app.retired": "Ja no és a les botigues",
   "toy.lead": "Cadascuna fa una sola cosa. Prova-les aquí mateix.",
   "toy.trombone": "Toca el gat",
   "toy.pointer": "Mou-te o toca on vulguis",

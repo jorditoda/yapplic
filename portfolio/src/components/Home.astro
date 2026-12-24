@@ -29,7 +29,9 @@ const softwareItemList = {
       description: `${app.tagline[lang]} ${app.details[lang]}`,
       applicationCategory: app.category,
       operatingSystem: app.platforms.map((p) => platformNames[p]).join(", "),
-      offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+      ...((app.appStore || app.playStore) && {
+        offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+      }),
       url: app.link ?? app.appStore ?? app.playStore,
       sameAs: [app.appStore, app.playStore].filter(Boolean),
       image: new URL(app.icon.src, Astro.site).href,
@@ -55,7 +57,7 @@ const softwareItemList = {
 
   <div id="apps">
     {apps.map((app) => (
-      <section id={app.id} class="app">
+      <section id={app.id} class="app" style={`background:${app.tint}`}>
         <div class="field" style={`background:${app.color}`}>
           <PhoneMockup image={app.screenshot} alt={t("app.screenshotAlt").replace("{title}", app.title)} />
         </div>
@@ -63,7 +65,9 @@ const softwareItemList = {
           <h2>{app.title}</h2>
           <p class="tagline">{app.tagline[lang]}</p>
           <p class="details">{app.details[lang]}</p>
-          <StoreBadges app={app} lang={lang} />
+          {app.appStore || app.playStore
+            ? <StoreBadges app={app} lang={lang} />
+            : <p class="retired">{t("app.retired")}</p>}
           {app.link && (
             <a href={app.link} target="_blank" rel="noopener">
               {t("app.cta").replace("{title}", app.title)}<span class="sr-only">{t("link.newTab")}</span>
@@ -77,6 +81,8 @@ const softwareItemList = {
 
 <style>
   .intro {
+    background: var(--hero);
+    color: var(--hero-text);
     display: grid;
     grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
     gap: 1.5rem clamp(2rem, 5vw, 5rem);
@@ -87,6 +93,7 @@ const softwareItemList = {
   .intro p + p { margin-top: 0.6rem; font-weight: 650; }
 
   .app {
+    color: #000;
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   }
@@ -115,7 +122,8 @@ const softwareItemList = {
     text-wrap: balance;
   }
 
-  .details { margin: 0.75rem 0 1.75rem; color: var(--muted); }
+  .details { margin: 0.75rem 0 1.75rem; }
+  .retired { font-weight: 650; }
 
   @media (max-width: 1100px) {
     .intro { grid-template-columns: minmax(0, 1fr); }

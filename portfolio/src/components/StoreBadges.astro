@@ -25,8 +25,8 @@ const appStoreBadge = appStoreBadges[`../assets/badges/${lang}/app-store.svg`].d
 const playBadge = playBadges[`../assets/badges/${lang}/google-play.png`].default;
 
 // Google's PNGs carry different amounts of built-in clear space per language, so each
-// gets the height at which the visible badge measures 40px, like the App Store one.
-const playHeights: Record<Locale, number> = { en: 60, es: 52, ca: 52 };
+// gets the height at which the visible badge measures 56px, like the App Store one.
+const playHeights: Record<Locale, number> = { en: 84, es: 73, ca: 73 };
 ---
 
 {(app.appStore || app.playStore) && (
@@ -36,7 +36,7 @@ const playHeights: Record<Locale, number> = { en: 60, es: 52, ca: 52 };
         <Image
           src={appStoreBadge}
           alt={t("store.appStore")}
-          height={40}
+          height={56}
           class="badge badge-apple"
         />
         <span class="sr-only">{t("link.newTab")}</span>
@@ -48,6 +48,7 @@ const playHeights: Record<Locale, number> = { en: 60, es: 52, ca: 52 };
           src={playBadge}
           alt={t("store.playStore")}
           height={playHeights[lang]}
+          densities={[1, 2]}
           class="badge badge-play"
         />
         <span class="sr-only">{t("link.newTab")}</span>
@@ -62,10 +63,10 @@ const playHeights: Record<Locale, number> = { en: 60, es: 52, ca: 52 };
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.75rem;
 }
 
-.badge-apple { height: 40px; width: auto; }
+.badge-apple { height: 56px; width: auto; }
 
 .store-badges a {
   display: inline-flex;
@@ -73,7 +74,7 @@ const playHeights: Record<Locale, number> = { en: 60, es: 52, ca: 52 };
 }
 
 .store-badges a:focus-visible {
-  outline: 2px solid var(--text);
+  outline: 3px solid #000;
   outline-offset: 3px;
 }
 </style>
