@@ -2,7 +2,7 @@
 
 Portfolio of **[yapplic.com](https://yapplic.com)** — the mobile apps built by
 [Jordi Toda](https://github.com/jorditoda) under the Yapplic name:
-**Rally HUD**, **Like This**, **PointerPointer**, **Hold King**, **Sad Trombone**, **Vintage Counter** and **Dosi**.
+**Rally HUD**, **Like This**, **PointerPointer**, **Hold King**, **Sad Trombone**, **Vintage Counter**, **Dosi** and **Reaction Time**.
 
 ## Repository layout
 

@@ -8,6 +8,7 @@ import pointerPointerIcon from "../assets/icons/pointerpointer.png";
 import holdKingIcon from "../assets/icons/holdking.png";
 import likeThisIcon from "../assets/icons/likethis.png";
 import vintageCounterIcon from "../assets/icons/vintagecounter.png";
+import reactionTimeIcon from "../assets/icons/reactiontime.png";
 
 import dosiScreen from "../assets/screens/dosi-1.png";
 import rallyHudScreen from "../assets/screens/rallyhud-1.png";
@@ -20,6 +21,9 @@ import likeThisScreen from "../assets/screens/likethis-1.png";
 import likeThisScreenCa from "../assets/screens/likethis-1-ca.png";
 import likeThisScreenEs from "../assets/screens/likethis-1-es.png";
 import vintageCounterScreen from "../assets/screens/vintagecounter-1.png";
+import reactionTimeScreen from "../assets/screens/reactiontime-go.png";
+import reactionTimeScreenCa from "../assets/screens/reactiontime-go-ca.png";
+import reactionTimeScreenEs from "../assets/screens/reactiontime-go-es.png";
 
 type Platform = "ios" | "android";
 
@@ -38,8 +42,12 @@ export interface App {
   platforms: Platform[];
   appStore?: string;
   playStore?: string;
+  /** Not published yet: says so instead of showing store badges. Remove once a store link is set */
+  soon?: boolean;
   /** Own landing page; without it no «Learn more» link is shown */
   link?: string;
+  /** Same page in other languages, where it has its own address */
+  localLinks?: Partial<Record<Locale, string>>;
   icon: ImageMetadata;
   screenshot: ImageMetadata;
   /** Same screen in other languages, where there is one */
@@ -199,5 +207,31 @@ export const apps: App[] = [
     link: "https://vintagecounter.yapplic.com",
     icon: vintageCounterIcon,
     screenshot: vintageCounterScreen,
+  },
+  {
+    id: "reaction-time",
+    soft: "#D5EBB5",
+    title: "Reaction Time",
+    category: "GameApplication",
+    tagline: {
+      en: "The lights turn green. How fast do you react?",
+      es: "El semáforo se pone verde. ¿Cuánto tardas en reaccionar?",
+      ca: "El semàfor es posa verd. Quant trigues a reaccionar?",
+    },
+    details: {
+      en: "Wait for the race start lights, tap the moment they turn green and see your time in milliseconds. Jump the start and it doesn't count.",
+      es: "Espera ante el semáforo de salida, toca en cuanto se ponga verde y mira tu tiempo en milisegundos. Si te adelantas, no cuenta.",
+      ca: "Espera davant del semàfor de sortida, toca de seguida que es posi verd i mira el teu temps en mil·lisegons. Si t'avances, no compta.",
+    },
+    platforms: ["android"],
+    soon: true,
+    link: "https://reactiontime.yapplic.com/en/",
+    localLinks: {
+      es: "https://reactiontime.yapplic.com/",
+      ca: "https://reactiontime.yapplic.com/ca/",
+    },
+    icon: reactionTimeIcon,
+    screenshot: reactionTimeScreen,
+    localScreenshots: { ca: reactionTimeScreenCa, es: reactionTimeScreenEs },
   },
 ];

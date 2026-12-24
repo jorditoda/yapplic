@@ -13,13 +13,20 @@ interface Props {
 const { app, lang } = Astro.props;
 const t = useTranslations(lang);
 // The app's own page offers both stores, so one code works for every phone.
-const qr = app.link && (await QRCode.toString(app.link, { type: "svg", margin: 2 }));
+const link = app.localLinks?.[lang] ?? app.link;
+const qr = !app.soon && link && (await QRCode.toString(link, { type: "svg", margin: 2 }));
 ---
 
 <div class="download">
   <StoreBadges app={app} lang={lang} />
+  {app.soon && (
+    <p class="soon">
+      <strong>{t("app.soon")}</strong>
+      {link && <a href={link} target="_blank" rel="noopener">{t("app.cta").replace("{title}", app.title)}<span class="sr-only">{t("link.newTab")}</span></a>}
+    </p>
+  )}
   {qr && (
-    <a class="qr" href={app.link} target="_blank" rel="noopener">
+    <a class="qr" href={link} target="_blank" rel="noopener">
       <div class="code" role="img" aria-label={t("qr.alt").replace("{title}", app.title)} set:html={qr} />
       <span>{t("qr.hint")}<span class="sr-only">{t("link.newTab")}</span></span>
     </a>
@@ -28,6 +35,8 @@ const qr = app.link && (await QRCode.toString(app.link, { type: "svg", margin: 2
 
 <style>
   .download { margin-top: 1.75rem; }
+  .soon { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+  .soon strong { padding: 0.7rem 1.1rem; border: 2px solid currentColor; border-radius: 10px; font-weight: 700; line-height: 1.2; }
   .qr { display: none; text-decoration: none; }
   .qr:hover { text-decoration: underline; }
 

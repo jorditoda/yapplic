@@ -2,7 +2,8 @@
 
 Source code of [yapplic.com](https://yapplic.com) — the portfolio of Jordi Toda, showcasing
 the mobile apps built under the Yapplic name: **Dosi**, **Rally HUD**,
-**Sad Trombone**, **PointerPointer**, **Hold King**, **Like This** and **Vintage Counter**.
+**Sad Trombone**, **PointerPointer**, **Hold King**, **Like This**, **Vintage Counter**
+and **Reaction Time**.
 
 ## Stack
 

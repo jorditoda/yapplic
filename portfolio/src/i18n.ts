@@ -41,6 +41,7 @@ const en = {
   "qr.alt": "QR code to download {title}",
   "store.androidOnly": "Android only",
   "app.retired": "No longer in the stores",
+  "app.soon": "Coming soon to Google Play",
   "meta.title": "Yapplic: iPhone and Android apps by Jordi Toda",
   "meta.description":
     "Yapplic is the portfolio of Jordi Toda — simple, fast and delightful mobile apps: {apps}.",
@@ -103,6 +104,7 @@ const es: Dictionary = {
   "qr.alt": "Código QR para descargar {title}",
   "store.androidOnly": "Solo para Android",
   "app.retired": "Ya no está en las tiendas",
+  "app.soon": "Próximamente en Google Play",
   "meta.title": "Yapplic: apps para iPhone y Android de Jordi Toda",
   "meta.description":
     "Yapplic es el portfolio de Jordi Toda — apps móviles simples, rápidas y encantadoras: {apps}.",
@@ -163,6 +165,7 @@ const ca: Dictionary = {
   "qr.alt": "Codi QR per descarregar {title}",
   "store.androidOnly": "Només per a Android",
   "app.retired": "Ja no és a les botigues",
+  "app.soon": "Pròximament a Google Play",
   "meta.title": "Yapplic: apps per a iPhone i Android de Jordi Toda",
   "meta.description":
     "Yapplic és el portfolio de Jordi Toda — apps mòbils simples, ràpides i encantadores: {apps}.",
