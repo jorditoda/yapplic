@@ -6,7 +6,7 @@ the mobile apps built under the Yapplic name: **Dosi**, **Rally HUD**,
 
 ## Stack
 
-- [Astro 5](https://astro.build) — static site generator (zero JS by default)
+- [Astro 7](https://astro.build) — static site generator (zero JS by default)
 - TypeScript — types for components and the i18n dictionary
 - [@astrojs/sitemap](https://docs.astro.build/en/guides/integrations-guide/sitemap/) — generated `sitemap-index.xml`
 - Hosted on **GitHub Pages** with a custom domain (`yapplic.com`)
@@ -20,18 +20,12 @@ npm run build    # static output in dist/
 npm run preview  # serve the production build locally
 ```
 
-## Social image (`public/og.png`)
+## Social image and favicons
 
-The 1200×630 share image is generated, not drawn by hand. It uses the brand colours,
-Fraunces and DM Sans, and the icons of every app. To regenerate it after adding or
-changing an app:
-
-1. Add the icon import to `src/data/apps.ts`. The script reads the icon imports in
-   order, which is also the page order.
-2. Run `npm run og` and commit the updated `public/og.png`.
-
-The script is `scripts/build-og.mjs` (`sharp` + `opentype.js`; the fonts come from the
-`@fontsource` dev dependencies). To change the headline or colours, edit it directly.
+`npm run og` generates `public/og.png` (1200×630) and the favicon bitmaps, so none of them
+are drawn by hand. The script is `scripts/build-og.mjs` (`sharp` + `opentype.js`; the font
+comes from the `@fontsource/gabarito` dev dependency). It uses two app screens listed at the
+top of the file and the logo in `public/favicon.svg`. Commit the updated files after running it.
 
 ## Project structure
 
@@ -42,10 +36,13 @@ portfolio/
 │   ├── assets/           # app icons and screenshots (optimised at build time)
 │   ├── components/
 │   │   ├── About.astro   # about page content (receives lang)
+│   │   ├── Download.astro    # store badges + QR code
 │   │   ├── Footer.astro
 │   │   ├── Header.astro  # nav + theme toggle + language switcher
 │   │   ├── Home.astro    # home page content (receives lang)
-│   │   └── PhoneMockup.astro
+│   │   ├── LiveScreen.astro  # working screens of the one-button apps
+│   │   ├── PhoneMockup.astro
+│   │   └── StoreBadges.astro
 │   ├── i18n.ts           # locales + translation dictionary (en / es / ca)
 │   ├── layouts/
 │   │   └── BaseLayout.astro  # <head>, SEO, JSON-LD, theme script

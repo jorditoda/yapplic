@@ -1,11 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <title>Yapplic</title>
-  <style>
-    /* Follows the OS/browser colour scheme, not the site theme toggle. */
-    .mark { fill: #000 }
-    @media (prefers-color-scheme: dark) { .mark { fill: #fff } }
-  </style>
-  <path class="mark" fill-rule="nonzero" d="
+  <rect width="512" height="512" rx="112" fill="#FFC929"/>
+  <path transform="translate(66.6 66.6) scale(.74)" fill="#1C1600" fill-rule="nonzero" d="
 M242,0 270,0 270,2 281,4 287,8 297,22 299,43 399,43 447,90 447,231 400,278 299,278 299,488 292,500 281,509 271,512 233,510 218,497 214,482 213,278 113,278 64,230 64,92 114,43 213,43 213,30 219,15 231,4 242,1Z
 M234,42 278,42 277,29 268,22 240,24 235,30 234,41Z
 M404,83 405,241 426,221 426,100 407,81 404,82Z
