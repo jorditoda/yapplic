@@ -1,11 +1,11 @@
 ---
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import "@fontsource-variable/fraunces/opsz.css";
-import "@fontsource-variable/dm-sans";
+import "@fontsource-variable/anybody/standard.css";
+import "@fontsource-variable/onest";
 import "../styles/styles.css";
-import frauncesLatin from "@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url";
-import dmSansLatin from "@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url";
+import displayLatin from "@fontsource-variable/anybody/files/anybody-latin-standard-normal.woff2?url";
+import textLatin from "@fontsource-variable/onest/files/onest-latin-wght-normal.woff2?url";
 import { defaultLocale, localePath, locales, stripLocale, useTranslations, type Locale } from "../i18n";
 
 interface Props {
@@ -83,8 +83,8 @@ const structuredData = {
     ))}
 
     <!-- Preload only the Latin file of each self-hosted font -->
-    <link rel="preload" href={frauncesLatin} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={dmSansLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={displayLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={textLatin} as="font" type="font/woff2" crossorigin />
 
     <!-- Favicon -->
     <!-- Keep /favicon.ico in place: browsers and clients that probe the default
@@ -135,13 +135,6 @@ const structuredData = {
         root.style.colorScheme = theme;
       })();
     </script>
-
-    <!-- Keep sections visible when JavaScript is disabled -->
-    <noscript>
-      <style>
-        .reveal { opacity: 1 !important; transform: none !important; }
-      </style>
-    </noscript>
   </head>
 
   <body>
@@ -157,21 +150,6 @@ const structuredData = {
 
 <script>
   document.addEventListener("DOMContentLoaded", () => {
-    // Scroll reveal
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.2 }
-    );
-
-    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
-
     // Theme (the initial theme is resolved by the inline script in <head>)
     const setTheme = (theme: "dark" | "light") => {
       const root = document.documentElement;
@@ -203,19 +181,5 @@ const structuredData = {
       if (saved === "dark" || saved === "light") return;
       setTheme(event.matches ? "dark" : "light");
     });
-
-    // Header shrink
-    const header = document.getElementById("site-header");
-    if (header) {
-      const onScrollHeader = () => {
-        if (window.scrollY > 40) {
-          header.classList.add("shrink");
-        } else {
-          header.classList.remove("shrink");
-        }
-      };
-      window.addEventListener("scroll", onScrollHeader, { passive: true });
-      onScrollHeader();
-    }
   });
 </script>

@@ -1,6 +1,4 @@
 ---
-import { Image } from "astro:assets";
-import avatar from "../assets/avatar.svg";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { defaultLocale, localePath, ui, useTranslations, type Locale } from "../i18n";
 
@@ -14,47 +12,59 @@ const aboutItems = ui[lang]["about.what.items"];
 const technologies = ["Swift", "Kotlin", "Flutter", "Firebase", "Astro", "TypeScript"];
 ---
 
-<BaseLayout
-  title={t("about.title")}
-  description={t("about.description")}
-  lang={lang}
->
-
-  <!-- HERO -->
-  <section class="about-hero fade-in">
-    <Image src={avatar} alt="" width={120} height={120} class="about-avatar slide-up" loading="eager" />
-    <h1 class="slide-up">{t("about.heading")}</h1>
-    <p class="slide-up delay-1">
-      {t("about.lead")}
-    </p>
+<BaseLayout title={t("about.title")} description={t("about.description")} lang={lang}>
+  <section class="lead">
+    <h1>{t("about.heading")}</h1>
+    <p>{t("about.lead")}</p>
   </section>
 
-  <!-- WHO I AM -->
-  <section class="about-section reveal apple-anim">
+  <section class="row">
     <h2>{t("about.who.title")}</h2>
     <p>{t("about.who.body")}</p>
   </section>
 
-  <!-- WHAT I DO -->
-  <section class="about-section reveal apple-anim">
+  <section class="row">
     <h2>{t("about.what.title")}</h2>
-    <ul class="about-list">
-      {aboutItems.map((item) => <li>{item}</li>)}
-    </ul>
+    <ul>{aboutItems.map((item) => <li>{item}</li>)}</ul>
   </section>
 
-  <!-- TECHNOLOGIES -->
-  <section class="about-section reveal apple-anim">
+  <section class="row">
     <h2>{t("about.tech.title")}</h2>
-    <div class="tech-grid">
-      {technologies.map((tech) => <span>{tech}</span>)}
+    <p>{new Intl.ListFormat(lang === "en" ? "en-GB" : lang).format(technologies)}</p>
+  </section>
+
+  <section class="row">
+    <div class="links">
+      <a href={`${localePath(lang)}#apps`} class="button">{t("about.cta.apps")}</a>
+      <a href="https://www.linkedin.com/in/jordi-toda/" target="_blank" rel="noopener">LinkedIn<span class="sr-only">{t("link.newTab")}</span></a>
     </div>
   </section>
-
-  <!-- LINKS -->
-  <section class="about-section about-links reveal apple-anim">
-    <a href={`${localePath(lang)}#apps`} class="cta-button">{t("about.cta.apps")}</a>
-    <a href="https://www.linkedin.com/in/jordi-toda/" class="cta-button cta-secondary" target="_blank" rel="noopener">LinkedIn<span class="sr-only">{t("link.newTab")}</span></a>
-  </section>
-
 </BaseLayout>
+
+<style>
+  .lead {
+    padding: clamp(2.5rem, 6vw, 5rem) var(--gutter);
+    background: #ffc93c;
+    color: #000;
+  }
+
+  .lead p { max-width: 34rem; margin-top: 1rem; font-size: 1.375rem; line-height: 1.4; }
+
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 1rem 3rem;
+    padding: 2.75rem var(--gutter) 0;
+  }
+
+  .row h2 { font-size: 1.75rem; }
+  .row p, .row li { max-width: 38rem; }
+  .row ul { margin: 0; padding: 0; list-style: none; }
+  .row li + li { margin-top: 0.5rem; }
+  .links { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; }
+
+  @media (max-width: 760px) {
+    .row { grid-template-columns: minmax(0, 1fr); }
+    .links { grid-column: 1; }
+  }
+</style>

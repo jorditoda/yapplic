@@ -1,40 +1,32 @@
 ---
+import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
 
-const { image, alt } = Astro.props;
+interface Props {
+  image: ImageMetadata;
+  alt: string;
+}
 
-// The frame is a fixed 260px wide with 12px of padding on each side, so the
-// screenshot always renders at 236 CSS pixels. Offering 1x/2x/3x candidates
-// keeps retina sharp while letting small screens fetch a much smaller file.
-const widths = [236, 472, 708];
+const { image, alt } = Astro.props;
 ---
 
 <div class="phone">
-  <Image
-    src={image}
-    alt={alt}
-    widths={widths}
-    sizes="236px"
-    format="webp"
-    loading="lazy"
-    decoding="async"
-  />
+  <Image src={image} alt={alt} widths={[280, 560, 840]} sizes="280px" format="webp" loading="lazy" decoding="async" />
 </div>
 
 <style>
-.phone {
-  width: 260px;
-  padding: 12px;
-  border-radius: 32px;
-  background: #000;
-  border: 2px solid #333;
-  overflow: hidden;
-  box-shadow: var(--shadow);
-}
+  .phone {
+    width: 300px;
+    padding: 10px;
+    border-radius: 44px;
+    background: #000;
+    box-shadow: 0 0 0 1px #ffffff40;
+  }
 
-.phone img {
-  width: 100%;
-  height: auto;
-  border-radius: 22px;
-}
+  .phone img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 34px;
+  }
 </style>

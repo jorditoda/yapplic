@@ -36,7 +36,7 @@ export interface App {
   link?: string;
   icon: ImageMetadata;
   screenshot: ImageMetadata;
-  /** Pastel section colour (light mode) */
+  /** Colour field behind the app, on the board and beside its details */
   color: string;
 }
 
@@ -62,7 +62,7 @@ export const apps: App[] = [
     link: "https://dosi.yapplic.com",
     icon: dosiIcon,
     screenshot: dosiScreen,
-    color: "#FFE6D5",
+    color: "#FF8A3D",
   },
   {
     id: "rally-hud",
@@ -84,7 +84,7 @@ export const apps: App[] = [
     link: "https://rallyhud.yapplic.com",
     icon: rallyHudIcon,
     screenshot: rallyHudScreen,
-    color: "#E8F0FF",
+    color: "#0C1430",
   },
   {
     id: "sad-trombone",
@@ -106,7 +106,7 @@ export const apps: App[] = [
     link: "https://sadtrombone.yapplic.com",
     icon: sadTromboneIcon,
     screenshot: sadTromboneScreen,
-    color: "#FFEBB0",
+    color: "#FFC93C",
   },
   {
     id: "pointerpointer",
@@ -128,7 +128,7 @@ export const apps: App[] = [
     link: "https://pointerpointer.yapplic.com",
     icon: pointerPointerIcon,
     screenshot: pointerPointerScreen,
-    color: "#E8FFF1",
+    color: "#74B4F2",
   },
   {
     id: "hold-king",
@@ -149,7 +149,7 @@ export const apps: App[] = [
     link: "https://holdking.yapplic.com",
     icon: holdKingIcon,
     screenshot: holdKingScreen,
-    color: "#FFE1E1",
+    color: "#FFD3CF",
   },
   {
     id: "like-this",
@@ -171,7 +171,7 @@ export const apps: App[] = [
     link: "https://someonelikethis.yapplic.com",
     icon: likeThisIcon,
     screenshot: likeThisScreen,
-    color: "#E9E3FB",
+    color: "#C9BBF7",
   },
   {
     id: "vintage-counter",
@@ -192,6 +192,6 @@ export const apps: App[] = [
     link: "https://vintagecounter.yapplic.com",
     icon: vintageCounterIcon,
     screenshot: vintageCounterScreen,
-    color: "#EFE6D8",
+    color: "#4A3B2C",
   },
 ];

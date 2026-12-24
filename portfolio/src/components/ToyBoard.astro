@@ -1,0 +1,399 @@
+---
+// Every app does one thing, so every app gets one working control.
+import cat from "../assets/toys/trombone-cat.webp";
+import catStill from "../assets/toys/trombone-cat-still.webp";
+import tromboneSound from "../assets/toys/sad-trombone.mp3?url";
+import clickSound from "../assets/toys/click.mp3?url";
+import { apps } from "../data/apps";
+import { ui, useTranslations, type Locale } from "../i18n";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const field = (id: string) => `background:${apps.find((app) => app.id === id)!.color}`;
+const cells = ui[lang]["toy.like.cells"];
+const marked = [0, 4];
+
+// Gauge: 21 ticks over 240 degrees
+const ticks = Array.from({ length: 21 }, (_, i) => ({ angle: -120 + i * 12, hot: i > 15 }));
+---
+
+<section class="board" id="board" aria-label={t("hero.appsNav")}>
+  <div class="toy trombone" style={field("sad-trombone")}>
+    <button type="button" data-toy="trombone" data-sound={tromboneSound} data-playing={cat.src} aria-label={t("toy.trombone.label")}>
+      <img src={catStill.src} alt="" width="280" height="237" />
+    </button>
+    <p><a href="#sad-trombone">Sad Trombone</a><span>{t("toy.trombone")}</span></p>
+  </div>
+
+  <div class="toy pointer" style={field("pointerpointer")}>
+    <div class="arrows" data-toy="pointer" aria-hidden="true">
+      {Array.from({ length: 24 }, () => (
+        <svg viewBox="0 0 24 24"><path d="M12 1 20.5 19.5 14.2 17.4V23.5H9.8V17.4L3.5 19.5Z" /></svg>
+      ))}
+    </div>
+    <p><a href="#pointerpointer">PointerPointer</a><span>{t("toy.pointer")}</span></p>
+  </div>
+
+  <div class="toy hold" style={field("hold-king")}>
+    <button type="button" data-toy="hold" aria-label={`Hold King: ${t("toy.hold")}`}>
+      <output>{t("toy.hold.start")}</output>
+    </button>
+    <p><a href="#hold-king">Hold King</a><span>{t("toy.hold")}</span></p>
+  </div>
+
+  <div class="toy like" style={field("like-this")}>
+    <div class="card" data-toy="like" data-win={t("toy.like.win")}>
+      {cells.map((cell, i) => (
+        <button type="button" aria-pressed={marked.includes(i) ? "true" : "false"}>{cell}</button>
+      ))}
+    </div>
+    <p><a href="#like-this">Like This</a><span aria-live="polite">{t("toy.like")}</span></p>
+  </div>
+
+  <div class="toy rally" style={field("rally-hud")}>
+    <button type="button" data-toy="rally" aria-label={t("toy.rally.button")}>
+      <svg viewBox="0 0 200 160" aria-hidden="true">
+        {ticks.map(({ angle, hot }) => (
+          <rect x="95" y="6" width="10" height="24" class:list={{ hot }} transform={`rotate(${angle} 100 100)`} />
+        ))}
+        <text x="100" y="112" text-anchor="middle">0</text>
+        <text x="100" y="138" text-anchor="middle" class="unit">km/h</text>
+      </svg>
+    </button>
+    <p><a href="#rally-hud">Rally HUD</a><span>{t("toy.rally")}</span></p>
+  </div>
+
+  <div class="toy vintage" style={field("vintage-counter")}>
+    <div data-toy="vintage" data-sound={clickSound}>
+      <output aria-live="polite" aria-label="0">{["0", "0", "0", "0"].map((n) => <b aria-hidden="true">{n}</b>)}</output>
+      <button type="button">CLICK</button>
+    </div>
+    <p><a href="#vintage-counter">Vintage Counter</a><span>{t("toy.vintage")}</span></p>
+  </div>
+
+  <div class="toy dosi" style={field("dosi")}>
+    <button type="button" data-toy="dosi" aria-live="polite">
+      <span>{t("toy.dosi.q")}</span>
+      <span hidden>{t("toy.dosi.a")}</span>
+    </button>
+    <p><a href="#dosi">Dosi</a><span>{t("toy.dosi")}</span></p>
+  </div>
+</section>
+
+<style>
+  .board {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-rows: clamp(18.5rem, 38vh, 25rem);
+    grid-auto-flow: dense;
+  }
+
+  .toy {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    justify-items: center;
+    align-items: center;
+    min-width: 0;
+    padding: 1.25rem 1.25rem 1rem;
+    color: #000;
+    overflow: hidden;
+  }
+
+  .trombone { grid-column: span 5; }
+  .pointer { grid-column: span 4; }
+  .hold { grid-column: span 3; }
+  .dosi { grid-column: span 4; }
+  .rally, .like { grid-column: span 3; }
+  .vintage { grid-column: span 2; }
+  .rally, .vintage { color: #fff; }
+
+  .toy > p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.75rem;
+    justify-self: stretch;
+    padding-top: 0.75rem;
+    font-size: 0.9375rem;
+    line-height: 1.3;
+  }
+
+  /* The name stretches while its toy is being played with. */
+  .toy > p a {
+    font: 750 1.25rem/1.2 var(--display);
+    font-stretch: 75%;
+    text-decoration: none;
+    transition: font-stretch 0.25s cubic-bezier(0.2, 1.6, 0.4, 1);
+  }
+
+  .toy:has(.on) > p a { font-stretch: 140%; }
+  .toy > p a:hover { text-decoration: underline; }
+
+  button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .trombone button { height: 100%; aspect-ratio: 280 / 237; max-width: 100%; }
+  .trombone img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+  .arrows {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    align-content: space-evenly;
+    justify-items: center;
+    width: 100%;
+    height: 100%;
+  }
+
+  .arrows svg { width: clamp(1.5rem, 2.8vw, 2.5rem); }
+
+  .hold button {
+    width: min(11rem, 100%);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #ff5252;
+    font: 700 1.75rem/1 var(--display);
+    font-variant-numeric: tabular-nums;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    transition: transform 0.15s;
+  }
+
+  .hold button.on { transform: scale(1.12); }
+
+  .dosi button {
+    width: min(21rem, 100%);
+    padding: 1.4rem 1.5rem;
+    border-radius: 1.25rem;
+    background: #15161a;
+    color: #fff;
+    font-size: clamp(1rem, 1.35vw, 1.2rem);
+    font-weight: 600;
+    line-height: 1.35;
+    text-align: left;
+    transform: rotate(-3deg);
+    transition: transform 0.25s;
+  }
+
+  .dosi button.on { transform: rotate(2deg); color: #ffb27d; }
+
+  .rally button {
+    width: min(15rem, 100%);
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  .rally svg { display: block; width: 100%; }
+  .rally rect { fill: #2a3765; }
+  .rally rect.lit { fill: #3dd6ff; }
+  .rally rect.hot.lit { fill: #ff4d5e; }
+  .rally text { fill: #fff; font: 750 52px var(--display); font-stretch: 90%; }
+  .rally .unit { font: 500 15px var(--font); }
+
+  .card {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 0.4rem;
+    width: min(18rem, 100%);
+    height: min(100%, 14rem);
+  }
+
+  .card button {
+    padding: 0.2rem;
+    border-radius: 0.5rem;
+    background: #fff;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.15;
+    transition: transform 0.15s;
+  }
+
+  .card button[aria-pressed="true"] { background: #ffe07a; transform: rotate(-3deg); }
+
+  .vintage div { display: grid; justify-items: center; gap: 1.25rem; }
+  .vintage output { display: flex; gap: 0.25rem; }
+
+  .vintage b {
+    padding: 0.3rem 0.45rem;
+    border-radius: 0.25rem;
+    background: #f3e8d0;
+    color: #2a2018;
+    font: 750 1.75rem/1 var(--display);
+    font-stretch: 85%;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .vintage button {
+    width: 7rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #a9743f;
+    color: #000;
+    font: 750 1.1rem/1 var(--display);
+    box-shadow: 0 0.5rem 0 #2a2018;
+    touch-action: manipulation;
+  }
+
+  .vintage button:active { transform: translateY(0.35rem); box-shadow: 0 0.15rem 0 #2a2018; }
+
+  @media (max-width: 1100px) {
+    .board { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 19rem; }
+    .toy { grid-column: span 1; }
+    .trombone { grid-column: span 2; }
+    /* Keeps Dosi's field apart from its own section, which comes next. */
+    .like, .rally, .vintage { order: 1; }
+  }
+
+  @media (max-width: 560px) {
+    .dosi, .like { grid-column: span 2; }
+    .toy { padding: 1rem; }
+    .vintage button { width: 6rem; }
+    .vintage div { gap: 0.9rem; }
+    .vintage b { font-size: 1.5rem; }
+    .board { grid-auto-rows: 17.5rem; }
+    .arrows { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>
+
+<script>
+  const toy = <T extends Element>(name: string) => document.querySelector<T>(`[data-toy="${name}"]`)!;
+
+  /** Runs while the control is held, by pointer, Space or Enter. */
+  function holdable(el: HTMLElement, start: () => void, stop: () => void) {
+    let held = false;
+    const down = () => { if (!held) { held = true; el.classList.add("on"); start(); } };
+    const up = () => { if (held) { held = false; el.classList.remove("on"); stop(); } };
+    el.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      el.setPointerCapture(e.pointerId);
+      down();
+    });
+    for (const type of ["pointerup", "pointercancel", "lostpointercapture", "blur"]) el.addEventListener(type, up);
+    el.addEventListener("keydown", (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); down(); } });
+    el.addEventListener("keyup", up);
+    el.addEventListener("contextmenu", (e) => e.preventDefault());
+  }
+
+  // Sad Trombone
+  const trombone = toy<HTMLButtonElement>("trombone");
+  const catImg = trombone.querySelector("img")!;
+  const still = catImg.src;
+  let wah: HTMLAudioElement | undefined;
+  const rest = () => { catImg.src = still; trombone.classList.remove("on"); };
+  trombone.addEventListener("click", () => {
+    if (!wah) {
+      wah = new Audio(trombone.dataset.sound);
+      wah.addEventListener("ended", rest);
+    }
+    wah.currentTime = 0;
+    catImg.src = trombone.dataset.playing!;
+    trombone.classList.add("on");
+    wah.play().catch(() => setTimeout(rest, 3000));
+  });
+
+  // PointerPointer: every arrow points at the pointer, wherever it is on the page
+  const arrows = [...toy("pointer").children] as SVGElement[];
+  const aim = (x: number, y: number) => {
+    const angles = arrows.map((arrow) => {
+      const box = arrow.parentElement!.getBoundingClientRect();
+      const i = arrows.indexOf(arrow);
+      const columns = getComputedStyle(arrow.parentElement!).gridTemplateColumns.split(" ").length;
+      const rows = arrows.length / columns;
+      const cx = box.left + ((i % columns) + 0.5) * (box.width / columns);
+      const cy = box.top + (Math.floor(i / columns) + 0.5) * (box.height / rows);
+      return Math.atan2(y - cy, x - cx) * (180 / Math.PI) + 90;
+    });
+    arrows.forEach((arrow, i) => { arrow.style.transform = `rotate(${angles[i]}deg)`; });
+  };
+  const box = toy("pointer").getBoundingClientRect();
+  aim(box.left + box.width * 0.36, box.top + box.height * 0.55);
+  for (const type of ["pointermove", "pointerdown"] as const) {
+    window.addEventListener(type, (e) => aim(e.clientX, e.clientY), { passive: true });
+  }
+
+  // Hold King
+  const hold = toy<HTMLButtonElement>("hold");
+  const time = hold.querySelector("output")!;
+  let since = 0;
+  let holdFrame = 0;
+  const tick = () => {
+    time.textContent = ((performance.now() - since) / 1000).toFixed(2);
+    holdFrame = requestAnimationFrame(tick);
+  };
+  holdable(hold, () => { since = performance.now(); tick(); }, () => cancelAnimationFrame(holdFrame));
+
+  // Dosi
+  const dosi = toy<HTMLButtonElement>("dosi");
+  dosi.addEventListener("click", () => {
+    const flipped = dosi.classList.toggle("on");
+    const [question, answer] = dosi.children as unknown as HTMLElement[];
+    question.hidden = flipped;
+    answer.hidden = !flipped;
+  });
+
+  // Rally HUD
+  const rally = toy<HTMLButtonElement>("rally");
+  const bars = [...rally.querySelectorAll("rect")];
+  const speedText = rally.querySelector("text")!;
+  let speed = 0;
+  let throttle = false;
+  let last = 0;
+  let running = false;
+  const drive = (now: number) => {
+    const dt = Math.min((now - last) / 1000, 0.05);
+    last = now;
+    speed = throttle ? speed + (205 - speed) * 0.6 * dt : Math.max(0, speed - 95 * dt);
+    speedText.textContent = String(Math.round(speed));
+    bars.forEach((bar, i) => bar.classList.toggle("lit", speed > i * 9.5 + 1));
+    running = throttle || speed > 0;
+    if (running) requestAnimationFrame(drive);
+  };
+  holdable(rally, () => {
+    throttle = true;
+    if (!running) { running = true; last = performance.now(); requestAnimationFrame(drive); }
+  }, () => { throttle = false; });
+
+  // Like This
+  const card = toy<HTMLElement>("like");
+  const squares = [...card.querySelectorAll("button")];
+  const hint = card.parentElement!.querySelector("p span")!;
+  const invite = hint.textContent;
+  const lines = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
+  card.addEventListener("click", (e) => {
+    const square = (e.target as Element).closest("button");
+    if (!square) return;
+    square.setAttribute("aria-pressed", String(square.getAttribute("aria-pressed") !== "true"));
+    const won = lines.some((line) => line.every((i) => squares[i].getAttribute("aria-pressed") === "true"));
+    card.classList.toggle("on", won);
+    hint.textContent = won ? card.dataset.win! : invite;
+  });
+
+  // Vintage Counter
+  const counter = toy<HTMLElement>("vintage");
+  const digits = [...counter.querySelectorAll("b")];
+  let count = 0;
+  let click: HTMLAudioElement | undefined;
+  counter.querySelector("button")!.addEventListener("click", () => {
+    count = (count + 1) % 10000;
+    [...String(count).padStart(4, "0")].forEach((n, i) => { digits[i].textContent = n; });
+    counter.querySelector("output")!.setAttribute("aria-label", String(count));
+    click ??= new Audio(counter.dataset.sound);
+    click.currentTime = 0;
+    click.play().catch(() => {});
+  });
+</script>

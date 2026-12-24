@@ -32,11 +32,11 @@ const translated = Object.fromEntries(
   noindex
 >
 
-  <section class="about-hero fade-in" id="not-found" data-translations={JSON.stringify(translated)}>
-    <h1 class="slide-up">{t("notFound.heading")}</h1>
-    <p class="slide-up delay-1">{t("notFound.body")}</p>
-    <p class="not-found-alt slide-up delay-2">{t("notFound.bodyAlt")}</p>
-    <a href="/" class="cta-button slide-up delay-2">{t("notFound.cta")}</a>
+  <section class="missing" id="not-found" data-translations={JSON.stringify(translated)}>
+    <h1>{t("notFound.heading")}</h1>
+    <p>{t("notFound.body")}</p>
+    <p class="not-found-alt">{t("notFound.bodyAlt")}</p>
+    <a href="/" class="button">{t("notFound.cta")}</a>
   </section>
 
 </BaseLayout>
@@ -52,21 +52,15 @@ const translated = Object.fromEntries(
     q("h1").textContent = copy.heading;
     q("p").textContent = copy.body;
     q(".not-found-alt").textContent = copy.alt;
-    var cta = q(".cta-button");
+    var cta = q(".button");
     cta.textContent = copy.cta;
     cta.setAttribute("href", "/" + locale + "/");
   }
 </script>
 
 <style>
-  .not-found-alt {
-    opacity: 0.6;
-    font-size: 1rem;
-    margin-top: -0.5rem;
-  }
-
-  .about-hero .cta-button {
-    display: inline-block;
-    margin-top: 1.5rem;
-  }
+  .missing { padding: clamp(2.5rem, 8vw, 7rem) var(--gutter); }
+  .missing p { margin-top: 1rem; }
+  .not-found-alt { color: var(--muted); }
+  .button { margin-top: 2rem; }
 </style>
