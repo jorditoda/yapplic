@@ -37,12 +37,14 @@ portfolio/
 │   ├── assets/           # app icons and screenshots (optimised at build time)
 │   ├── components/
 │   │   ├── About.astro   # about page content (receives lang)
+│   │   ├── CookieConsent.astro  # cookie notice; loads Google Analytics once accepted
 │   │   ├── Download.astro    # store badges + QR code
 │   │   ├── Footer.astro
 │   │   ├── Header.astro  # nav + theme toggle + language switcher
 │   │   ├── Home.astro    # home page content (receives lang)
 │   │   ├── LiveScreen.astro  # working screens of the one-button apps
 │   │   ├── PhoneMockup.astro
+│   │   ├── Privacy.astro # privacy page content (receives lang)
 │   │   └── StoreBadges.astro
 │   ├── i18n.ts           # locales + translation dictionary (en / es / ca)
 │   ├── layouts/
@@ -50,9 +52,10 @@ portfolio/
 │   └── pages/
 │       ├── index.astro       # /
 │       ├── about.astro       # /about
+│       ├── privacy.astro     # /privacy
 │       ├── 404.astro         # 404.html (noindex, bilingual)
-│       └── es/               # Spanish versions (/es, /es/about)
-│       └── ca/               # Catalan versions (/ca, /ca/about)
+│       └── es/               # Spanish versions (/es, /es/about, /es/privacy)
+│       └── ca/               # Catalan versions (/ca, /ca/about, /ca/privacy)
 └── astro.config.mjs
 ```
 
@@ -86,6 +89,12 @@ The site is available in **English (default)**, **Spanish** and **Catalan**:
   `ItemList` of `SoftwareApplication` (home page)
 - Auto-generated sitemap (the 404 page is filtered out)
 - `404.html` is served by GitHub Pages for unknown URLs, marked `noindex`
+
+## Analytics and cookies
+
+Google Analytics (`G-RSYFJMWDDQ`) loads only in production builds and only after the visitor
+accepts the notice in `CookieConsent.astro`. Advertising storage is always denied. If what is
+collected changes, update the `privacy.*` copy in `src/i18n.ts` too.
 
 ## Deployment
 

@@ -105,6 +105,8 @@ a:hover { text-decoration-thickness: 0.16em; }
   text-decoration: none;
 }
 
+button.button { border: 0; font-family: inherit; font-size: inherit; line-height: inherit; cursor: pointer; }
+.button[hidden] { display: none; }
 .button:hover { text-decoration: underline; }
 .button:focus-visible { outline-color: var(--text); }
 

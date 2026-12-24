@@ -18,6 +18,8 @@ const year = new Date().getFullYear();
     <a href={localePath(lang, "/about")} aria-current={current("/about")}>{t("nav.about")}</a>
     <a href="https://github.com/jorditoda" target="_blank" rel="noopener" class="github-link">GitHub<span class="sr-only">{t("link.newTab")}</span></a>
     <a href="https://www.linkedin.com/in/jordi-toda/" target="_blank" rel="noopener">LinkedIn<span class="sr-only">{t("link.newTab")}</span></a>
+    <a href={localePath(lang, "/privacy")} aria-current={current("/privacy")}>{t("nav.privacy")}</a>
+    <button type="button" data-cookie-settings hidden>{t("cookies.settings")}</button>
   </nav>
 
   <a href="https://www.buymeacoffee.com/stormfkrs" target="_blank" rel="noopener" class="button">
@@ -39,7 +41,8 @@ const year = new Date().getFullYear();
   }
 
   .footer-nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; }
-  .footer-nav a { font-weight: 550; text-decoration: none; }
-  .footer-nav a:hover, .footer-nav a[aria-current="page"] { text-decoration: underline; }
+  .footer-nav a, .footer-nav button { font-weight: 550; text-decoration: none; }
+  .footer-nav button { padding: 0; border: 0; background: none; color: inherit; font-family: inherit; font-size: inherit; line-height: inherit; cursor: pointer; }
+  .footer-nav a:hover, .footer-nav button:hover, .footer-nav a[aria-current="page"] { text-decoration: underline; }
   .footer p { flex-basis: 100%; color: var(--muted); font-size: 0.9375rem; }
 </style>

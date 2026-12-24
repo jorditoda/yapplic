@@ -1,6 +1,7 @@
 ---
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import CookieConsent from "../components/CookieConsent.astro";
 import "@fontsource-variable/gabarito";
 import "../styles/styles.css";
 import fontLatin from "@fontsource-variable/gabarito/files/gabarito-latin-wght-normal.woff2?url";
@@ -63,18 +64,6 @@ const structuredData = {
 ---
 <html lang={lang}>
   <head>
-    <!-- Google tag (Google Analytics). Production builds only, so local work isn't counted. -->
-    {import.meta.env.PROD && (
-      <Fragment>
-        <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=G-RSYFJMWDDQ"></script>
-        <script is:inline>
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-        </script>
-      </Fragment>
-    )}
-
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{finalTitle}</title>
@@ -157,6 +146,7 @@ const structuredData = {
     </main>
 
     <Footer lang={lang} />
+    <CookieConsent lang={lang} />
   </body>
 </html>
 

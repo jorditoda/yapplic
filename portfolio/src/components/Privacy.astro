@@ -1,0 +1,62 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { defaultLocale, ui, useTranslations, type Locale } from "../i18n";
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = defaultLocale } = Astro.props;
+const t = useTranslations(lang);
+const sections = ["who", "collect", "cookies", "browser", "recipients", "rights", "apps"] as const;
+---
+
+<BaseLayout title={t("privacy.title")} description={t("privacy.description")} lang={lang}>
+  <section class="lead">
+    <h1>{t("privacy.heading")}</h1>
+    <p>{t("privacy.lead")}</p>
+  </section>
+
+  {sections.map((id) => (
+    <section class="row">
+      <h2>{t(`privacy.${id}.title`)}</h2>
+      <div>
+        {ui[lang][`privacy.${id}.body`].map((text) => <p>{text}</p>)}
+        {id === "who" && (
+          <p><a href="https://www.linkedin.com/in/jordi-toda/" target="_blank" rel="noopener">LinkedIn<span class="sr-only">{t("link.newTab")}</span></a></p>
+        )}
+        {id === "rights" && (
+          <p><button type="button" class="button" data-cookie-settings hidden>{t("cookies.settings")}</button></p>
+        )}
+      </div>
+    </section>
+  ))}
+
+  <p class="updated">{t("privacy.updated")}</p>
+</BaseLayout>
+
+<style>
+  .lead {
+    padding: clamp(2.5rem, 6vw, 5rem) var(--gutter);
+    background: var(--brand);
+    color: #1c1600;
+  }
+
+  .lead p { max-width: 34rem; margin-top: 1rem; font-size: 1.375rem; line-height: 1.4; }
+
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 1rem 3rem;
+    padding: 2.75rem var(--gutter) 0;
+  }
+
+  .row h2 { font-size: 1.75rem; }
+  .row p { max-width: 38rem; }
+  .row p + p { margin-top: 0.75rem; }
+  .updated { padding: 2.75rem var(--gutter) 4rem; color: var(--muted); }
+
+  @media (max-width: 760px) {
+    .row { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
