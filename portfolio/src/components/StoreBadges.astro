@@ -6,9 +6,10 @@ import { useTranslations, type Locale } from "../i18n";
 interface Props {
   app: App;
   lang: Locale;
+  small?: boolean;
 }
 
-const { app, lang } = Astro.props;
+const { app, lang, small = false } = Astro.props;
 const t = useTranslations(lang);
 
 // Official badges, unmodified, one folder per language.
@@ -24,15 +25,20 @@ const playBadges = import.meta.glob<{ default: ImageMetadata }>(
 const appStoreBadge = appStoreBadges[`../assets/badges/${lang}/app-store.svg`].default;
 const playBadge = playBadges[`../assets/badges/${lang}/google-play.png`].default;
 
-// Google's PNGs carry different amounts of built-in clear space per language, so each
-// gets the height at which the visible badge measures 56px, like the App Store one.
-const playHeights: Record<Locale, number> = { en: 84, es: 73, ca: 73 };
+// Google's PNGs carry a different transparent border per language. These are the file's
+// height and its left and top borders, as multiples of the visible badge's height.
+const playBox: Record<Locale, { height: number; x: number; y: number }> = {
+  en: { height: 1.4881, x: -0.2440, y: -0.2440 },
+  es: { height: 1.3021, x: 0.0000, y: -0.1510 },
+  ca: { height: 1.3021, x: 0.0000, y: -0.1510 },
+};
+const box = playBox[lang];
 ---
 
 {(app.appStore || app.playStore) && (
-  <div class="store-badges">
+  <div class:list={["store-badges", { small, both: app.appStore && app.playStore }]}>
     {app.appStore && (
-      <a href={app.appStore} target="_blank" rel="noopener">
+      <a class="apple" href={app.appStore} target="_blank" rel="noopener">
         <Image
           src={appStoreBadge}
           alt={t("store.appStore")}
@@ -43,13 +49,14 @@ const playHeights: Record<Locale, number> = { en: 84, es: 73, ca: 73 };
       </a>
     )}
     {app.playStore && (
-      <a href={app.playStore} target="_blank" rel="noopener">
+      <a class="play" href={app.playStore} target="_blank" rel="noopener">
         <Image
           src={playBadge}
           alt={t("store.playStore")}
-          height={playHeights[lang]}
+          height={Math.round(box.height * 56)}
           densities={[1, 2]}
           class="badge badge-play"
+          style={`--k:${box.height};--x:${box.x};--y:${box.y}`}
         />
         <span class="sr-only">{t("link.newTab")}</span>
       </a>
@@ -58,23 +65,18 @@ const playHeights: Record<Locale, number> = { en: 84, es: 73, ca: 73 };
 )}
 
 <style>
-.store-badges {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1.75rem;
-}
+  .store-badges { --badge: 56px; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+  .store-badges a { display: inline-flex; border-radius: 8px; }
+  .badge-apple { height: var(--badge); width: auto; }
+  /* Pulls the transparent border outside the link, so both badges line up. */
+  .badge-play {
+    width: auto;
+    height: calc(var(--badge) * var(--k));
+    margin: calc(var(--badge) * var(--y)) calc(var(--badge) * var(--x));
+  }
 
-.badge-apple { height: 56px; width: auto; }
+  .small { --badge: 40px; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
 
-.store-badges a {
-  display: inline-flex;
-  border-radius: 8px;
-}
-
-.store-badges a:focus-visible {
-  outline: 3px solid #000;
-  outline-offset: 3px;
-}
+  :global(.ios) .both .play,
+  :global(.android) .both .apple { display: none; }
 </style>

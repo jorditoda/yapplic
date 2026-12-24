@@ -5,28 +5,14 @@ import { Image } from "astro:assets";
 interface Props {
   image: ImageMetadata;
   alt: string;
+  /** Largest width the screen is shown at, in CSS pixels */
+  width?: number;
+  loading?: "lazy" | "eager";
 }
 
-const { image, alt } = Astro.props;
+const { image, alt, width = 280, loading = "lazy" } = Astro.props;
 ---
 
 <div class="phone">
-  <Image src={image} alt={alt} widths={[280, 560, 840]} sizes="280px" format="webp" loading="lazy" decoding="async" />
+  <Image src={image} alt={alt} widths={[width, width * 2]} sizes={`${width}px`} format="webp" loading={loading} decoding="async" />
 </div>
-
-<style>
-  .phone {
-    width: 300px;
-    padding: 10px;
-    border-radius: 44px;
-    background: #000;
-    box-shadow: 0 0 0 1px #ffffff40;
-  }
-
-  .phone img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 34px;
-  }
-</style>

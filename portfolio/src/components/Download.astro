@@ -1,0 +1,39 @@
+---
+// Store badges, plus a QR code for visitors who are not on a phone.
+import QRCode from "qrcode";
+import StoreBadges from "./StoreBadges.astro";
+import type { App } from "../data/apps";
+import { useTranslations, type Locale } from "../i18n";
+
+interface Props {
+  app: App;
+  lang: Locale;
+}
+
+const { app, lang } = Astro.props;
+const t = useTranslations(lang);
+// The app's own page offers both stores, so one code works for every phone.
+const qr = app.link && (await QRCode.toString(app.link, { type: "svg", margin: 2 }));
+---
+
+<div class="download">
+  <StoreBadges app={app} lang={lang} />
+  {qr && (
+    <a class="qr" href={app.link} target="_blank" rel="noopener">
+      <div class="code" role="img" aria-label={t("qr.alt").replace("{title}", app.title)} set:html={qr} />
+      <span>{t("qr.hint")}<span class="sr-only">{t("link.newTab")}</span></span>
+    </a>
+  )}
+</div>
+
+<style>
+  .download { margin-top: 1.75rem; }
+  .qr { display: none; text-decoration: none; }
+  .qr:hover { text-decoration: underline; }
+
+  @media (hover: hover) and (min-width: 900px) {
+    .qr { display: flex; align-items: center; gap: 0.9rem; margin-top: 1.25rem; max-width: 15rem; line-height: 1.3; }
+    .code { flex: none; width: 84px; height: 84px; border-radius: 8px; overflow: hidden; background: #fff; }
+    .code :global(svg) { display: block; }
+  }
+</style>

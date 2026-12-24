@@ -1,9 +1,15 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import ToyBoard from "./ToyBoard.astro";
+import Download from "./Download.astro";
+import LiveScreen from "./LiveScreen.astro";
 import PhoneMockup from "./PhoneMockup.astro";
 import StoreBadges from "./StoreBadges.astro";
-import { apps } from "../data/apps";
+import { apps, type App } from "../data/apps";
+import { Image } from "astro:assets";
+import dosiCard from "../assets/screens/dosi-card.webp";
+import dosiChat from "../assets/screens/dosi-chat.webp";
+import hudEn from "../assets/screens/rallyhud-hud-en.png";
+import hudEs from "../assets/screens/rallyhud-hud-es.png";
 import { defaultLocale, useTranslations, type Locale } from "../i18n";
 
 interface Props {
@@ -14,6 +20,18 @@ const { lang = defaultLocale } = Astro.props;
 const t = useTranslations(lang);
 
 const platformNames = { ios: "iOS", android: "Android" } as const;
+
+const byId = (id: string) => apps.find((app) => app.id === id)!;
+const screen = (app: App) => app.localScreenshots?.[lang] ?? app.screenshot;
+const alt = (app: App) => t("app.screenshotAlt").replace("{title}", app.title);
+
+const available = apps.filter((app) => app.appStore || app.playStore);
+const dosi = byId("dosi");
+const rally = byId("rally-hud");
+const pointer = byId("pointerpointer");
+const live = ["sad-trombone", "hold-king", "vintage-counter"] as const;
+const small = ["sad-trombone", "hold-king", "like-this", "vintage-counter"].map(byId);
+const isLive = (id: string): id is (typeof live)[number] => (live as readonly string[]).includes(id);
 
 // Structured data: one SoftwareApplication per app, in the page's language
 const softwareItemList = {
@@ -47,91 +65,155 @@ const softwareItemList = {
 
   <section class="intro">
     <h1>{t("hero.tagline")}</h1>
-    <div>
-      <p>{t("hero.sub")}</p>
-      <p>{t("toy.lead")}</p>
+    <p>{t("hero.sub")}</p>
+  </section>
+
+  <!-- Every app that can be downloaded, with its store buttons -->
+  <ul class="window" id="apps" aria-label={t("hero.appsNav")}>
+    {available.map((app) => (
+      <li>
+        <a class="peek" href={`#${app.id}`} tabindex="-1" aria-hidden="true">
+          <PhoneMockup image={screen(app)} alt="" loading="eager" />
+        </a>
+        <div class="label">
+          <h2><a href={`#${app.id}`}><Image src={app.icon} alt="" width={96} format="webp" />{app.title}</a></h2>
+          <p>{app.tagline[lang]}</p>
+          <StoreBadges app={app} lang={lang} small />
+        </div>
+      </li>
+    ))}
+  </ul>
+
+  <section id="dosi" class="dosi">
+    <div class="text">
+      <h2>{dosi.title}</h2>
+      <p class="tagline">{dosi.tagline[lang]}</p>
+      <p>{dosi.details[lang]}</p>
+      <Download app={dosi} lang={lang} />
+    </div>
+    <div class="trio">
+      <PhoneMockup image={dosiCard} alt="" />
+      <PhoneMockup image={dosi.screenshot} alt={alt(dosi)} />
+      <PhoneMockup image={dosiChat} alt="" />
     </div>
   </section>
 
-  <ToyBoard lang={lang} />
+  <section id="rally-hud" class="rally">
+    <div class="text">
+      <h2>{rally.title}</h2>
+      <p class="tagline">{rally.tagline[lang]}</p>
+      <p>{rally.details[lang]}</p>
+      <Download app={rally} lang={lang} />
+    </div>
+    <div class="hud">
+      <Image src={lang === "en" ? hudEn : hudEs} alt={alt(rally)} widths={[700, 1400]} sizes="(max-width: 900px) 92vw, 900px" format="webp" />
+    </div>
+  </section>
 
-  <div id="apps">
-    {apps.map((app) => (
-      <section id={app.id} class="app" style={`background:${app.tint}`}>
-        <div class="field" style={`background:${app.color}`}>
-          <PhoneMockup image={app.screenshot} alt={t("app.screenshotAlt").replace("{title}", app.title)} />
-        </div>
+  <div class="more">
+    {small.map((app) => (
+      <section id={app.id}>
+        {isLive(app.id) ? <LiveScreen app={app.id} lang={lang} /> : <PhoneMockup image={screen(app)} alt={alt(app)} />}
         <div class="text">
           <h2>{app.title}</h2>
           <p class="tagline">{app.tagline[lang]}</p>
-          <p class="details">{app.details[lang]}</p>
-          {app.appStore || app.playStore
-            ? <StoreBadges app={app} lang={lang} />
-            : <p class="retired">{t("app.retired")}</p>}
-          {app.link && (
-            <a href={app.link} target="_blank" rel="noopener">
-              {t("app.cta").replace("{title}", app.title)}<span class="sr-only">{t("link.newTab")}</span>
-            </a>
-          )}
+          <p>{app.details[lang]}</p>
+          {isLive(app.id) && <p class="try">{t("live.try")}</p>}
+          <Download app={app} lang={lang} />
         </div>
       </section>
     ))}
   </div>
+
+  <section id="pointerpointer" class="retired">
+    <Image src={pointer.screenshot} alt={alt(pointer)} width={720} format="webp" loading="lazy" />
+    <div class="text">
+      <h2>{pointer.title}</h2>
+      <p class="tagline">{pointer.tagline[lang]}</p>
+      <p>{pointer.details[lang]} {t("app.retired")}.</p>
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
   .intro {
-    background: var(--hero);
-    color: var(--hero-text);
+    padding: clamp(1rem, 2.5vw, 2rem) var(--gutter) clamp(1.75rem, 3vw, 2.75rem);
+    background: var(--brand);
+    color: #1c1600;
+  }
+  .intro p { margin-top: 0.75rem; max-width: 54rem; font-size: 1.25rem; line-height: 1.4; }
+
+  /* Phones stand in the coloured half; names and buttons sit below it. */
+  .window {
+    position: relative; /* keeps the hidden link texts inside the scroller */
+    --shelf: clamp(16rem, 38vh, 24rem);
     display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
-    gap: 1.5rem clamp(2rem, 5vw, 5rem);
-    align-items: end;
-    padding: clamp(1.5rem, 4vw, 3.25rem) var(--gutter) clamp(1.75rem, 3.5vw, 3rem);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 2rem);
+    margin: 0;
+    padding: 0 var(--gutter);
+    list-style: none;
+    background: linear-gradient(var(--brand) var(--shelf), transparent var(--shelf));
   }
 
-  .intro p + p { margin-top: 0.6rem; font-weight: 650; }
+  .peek { display: block; height: var(--shelf); overflow: hidden; padding: 2px 2px 0; }
+  .peek :global(.phone) { width: 100%; --r: 28px; --b: 6px; transition: transform 0.25s ease-out; }
+  .peek:hover :global(.phone) { transform: translateY(-0.75rem); }
+  .peek { padding-top: 0.75rem; }
 
-  .app {
-    color: #000;
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  .label { padding-top: 1rem; }
+  .label h2 { font-size: 1.25rem; }
+  .label h2 a { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+  .label h2 a:hover { text-decoration: underline; }
+  .label img { flex: none; width: 36px; height: 36px; border-radius: 9px; background: #fff; box-shadow: 0 0 0 1px var(--line); }
+  .label p { min-height: 2.7em; margin: 0.6rem 0 1rem; line-height: 1.35; font-size: 1rem; text-wrap: balance; }
+
+  .tagline { font-size: 1.375rem; line-height: 1.3; font-weight: 600; margin: 0.6rem 0 0.75rem; text-wrap: balance; }
+
+  .dosi, .rally { display: grid; align-items: center; gap: 2.5rem clamp(2rem, 5vw, 5rem); padding: clamp(4rem, 9vw, 8rem) var(--gutter); }
+  .dosi { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+
+  .trio { display: flex; justify-content: center; align-items: center; }
+  .trio :global(.phone) { flex: 0 1 270px; min-width: 0; }
+  .trio :global(.phone:nth-child(2)) { flex-basis: 310px; z-index: 1; margin: 0 -2.5rem; }
+
+  /* The HUD is meant for a dark windscreen, so it is shown in the dark. */
+  .rally { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); padding-right: 0; background: #050a18; color: #fff; overflow: hidden; }
+  .hud { padding: 12px 0 12px 12px; border-radius: 48px 0 0 48px; background: #000; box-shadow: 0 0 0 2px #3a4258; }
+  .hud img { display: block; width: 100%; height: auto; border-radius: 36px 0 0 36px; }
+
+  .more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(4rem, 7vw, 7rem) clamp(2rem, 5vw, 5rem); padding: clamp(4rem, 9vw, 8rem) var(--gutter); }
+  .more section { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: clamp(1.5rem, 2.5vw, 2.5rem); align-items: center; }
+  .more :global(.phone) { width: 100%; }
+  .try { margin-top: 0.75rem; font-weight: 650; }
+
+  .retired { display: grid; grid-template-columns: 11rem minmax(0, 34rem); gap: 2rem; align-items: center; padding: 0 var(--gutter) clamp(4rem, 8vw, 7rem); }
+  .retired img { width: 100%; height: 11rem; object-fit: cover; object-position: 50% 42%; border-radius: 12px; }
+  .retired h2 { font-size: 1.5rem; }
+  .retired .tagline { font-size: 1.125rem; }
+
+  @media (max-width: 1180px) {
+    .more { grid-template-columns: minmax(0, 1fr); }
+    .more section { grid-template-columns: minmax(0, 280px) minmax(0, 32rem); }
+    /* The window becomes a strip to swipe */
+    .window { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 12.5rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: var(--gutter); }
+    .window li { scroll-snap-align: start; }
+    .label { padding-bottom: 1rem; }
   }
 
-  /* The phone runs off the bottom edge, so the fields stack into one strip. */
-  .field {
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    height: 35rem;
-    padding-top: 4rem;
-    overflow: hidden;
+  @media (max-width: 900px) {
+    .dosi, .rally { grid-template-columns: minmax(0, 1fr); }
+    .trio { justify-content: flex-start; }
   }
 
-  .text {
-    align-self: center;
-    max-width: 40rem;
-    padding: 3rem var(--gutter) 3rem clamp(2rem, 6vw, 6rem);
-  }
-
-  .tagline {
-    margin-top: 1rem;
-    font-size: 1.375rem;
-    line-height: 1.35;
-    font-weight: 550;
-    text-wrap: balance;
-  }
-
-  .details { margin: 0.75rem 0 1.75rem; }
-  .retired { font-weight: 650; }
-
-  @media (max-width: 1100px) {
-    .intro { grid-template-columns: minmax(0, 1fr); }
-  }
-
-  @media (max-width: 760px) {
-    .app { grid-template-columns: minmax(0, 1fr); }
-    .field { height: 25rem; padding-top: 2.5rem; }
-    .text { padding: 2rem var(--gutter) 3.5rem; }
+  @media (max-width: 600px) {
+    .more section { grid-template-columns: minmax(0, 1fr); }
+    .more :global(.phone) { width: min(270px, 100%); margin: 0 auto; }
+    .trio :global(.phone:nth-child(2)) { margin: 0 -1.75rem; }
+    .trio :global(.phone) { --r: 22px; --b: 5px; }
+    .hud { --r: 22px; padding: 7px 0 7px 7px; border-radius: 26px 0 0 26px; }
+    .hud img { border-radius: 19px 0 0 19px; }
+    .retired { grid-template-columns: 6rem minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+    .retired img { height: 8rem; }
   }
 </style>

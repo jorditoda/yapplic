@@ -1,0 +1,190 @@
+---
+// Working copies of the screens of the three apps that are a single button.
+import cat from "../assets/toys/trombone-cat.webp";
+import catStill from "../assets/toys/trombone-cat-still.webp";
+import tromboneSound from "../assets/toys/sad-trombone.mp3?url";
+import clickSound from "../assets/toys/click.mp3?url";
+import { useTranslations, type Locale } from "../i18n";
+
+interface Props {
+  app: "sad-trombone" | "hold-king" | "vintage-counter";
+  lang: Locale;
+}
+
+const { app, lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<div class:list={["phone", app]}>
+  <div class="screen">
+    {app === "sad-trombone" && (
+      <button type="button" data-live="trombone" data-sound={tromboneSound} data-playing={cat.src}>
+        <img src={catStill.src} alt="" width="280" height="237" />
+        <em>{t("live.trombone")}</em>
+      </button>
+    )}
+    {app === "hold-king" && (
+      <>
+        <p class="bar">Hold King</p>
+        <button type="button" data-live="hold" aria-label={t("live.hold")}><output>{t("live.holdIdle")}</output></button>
+        <p>{t("live.hold")}</p>
+        <p class="record" hidden>{t("live.record")}: <b></b> s</p>
+      </>
+    )}
+    {app === "vintage-counter" && (
+      <>
+        <output aria-label="0">{["0", "0", "0", "0"].map((n) => <b aria-hidden="true">{n}</b>)}</output>
+        <button type="button" data-live="count" data-sound={clickSound} aria-label={t("live.count")}>CLICK</button>
+        <button type="button" class="reset">{t("live.reset")}</button>
+      </>
+    )}
+  </div>
+</div>
+
+<style>
+  .screen {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    aspect-ratio: 9 / 17.5;
+    border-radius: 34px;
+    overflow: hidden;
+    text-align: center;
+    font-family: -apple-system, Roboto, system-ui, sans-serif;
+  }
+
+  button {
+    border: 0;
+    padding: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .sad-trombone .screen { background: #fdf8ff; color: #1d1b20; }
+  .sad-trombone button { width: 100%; height: 100%; }
+  .sad-trombone img { display: block; width: 74cqw; height: auto; margin: 0 auto 8cqw; }
+  .sad-trombone em { font-size: 6cqw; font-weight: 600; }
+  .sad-trombone button:focus-visible { outline-offset: -6px; }
+
+  .hold-king .screen { background: #fff; color: #1d1b20; }
+  .hold-king p { margin: 0; padding: 0 8cqw; font-size: 5.5cqw; }
+  .hold-king .bar { position: absolute; inset: 0 0 auto; padding: 9cqw 6cqw 5cqw; background: #f8f9ff; font-size: 6cqw; text-align: left; }
+  .hold-king button {
+    width: 56cqw;
+    height: 56cqw;
+    margin-bottom: 12cqw;
+    border-radius: 50%;
+    background: #448aff;
+    color: #fff;
+    font-size: 10cqw;
+    font-variant-numeric: tabular-nums;
+    touch-action: none;
+    transition: transform 0.15s, background 0.15s;
+  }
+  .hold-king button.on { background: #ff5252; transform: scale(1.08); }
+  .hold-king button:focus-visible { outline-color: #1d1b20; }
+  .hold-king .record { margin-top: 3cqw; }
+
+  .vintage-counter .screen { background: #2e2e2e; color: #fff; }
+  .vintage-counter output { display: flex; gap: 2cqw; margin-bottom: 10cqw; }
+  .vintage-counter b { padding: 2cqw 2.4cqw; border-radius: 1.5cqw; background: #808080; font-size: 13cqw; line-height: 1; font-variant-numeric: tabular-nums; }
+  .vintage-counter button:not(.reset) {
+    width: 46cqw;
+    height: 46cqw;
+    border-radius: 50%;
+    background: #5c4a36;
+    box-shadow: 0 2cqw 4cqw #0009;
+    font-size: 7.5cqw;
+    font-weight: 700;
+    touch-action: manipulation;
+  }
+  .vintage-counter button:not(.reset):active { transform: scale(0.96); box-shadow: 0 0.5cqw 1cqw #0009; }
+  .vintage-counter .reset { margin-top: 7cqw; padding: 3cqw 6cqw; font-size: 5.5cqw; }
+</style>
+
+<script>
+  const live = (name: string) => document.querySelector<HTMLButtonElement>(`[data-live="${name}"]`);
+
+  const trombone = live("trombone");
+  if (trombone) {
+    const img = trombone.querySelector("img")!;
+    const still = img.src;
+    let sound: HTMLAudioElement | undefined;
+    trombone.addEventListener("click", () => {
+      if (!sound) {
+        sound = new Audio(trombone.dataset.sound);
+        sound.addEventListener("ended", () => { img.src = still; });
+      }
+      sound.currentTime = 0;
+      img.src = trombone.dataset.playing!;
+      sound.play().catch(() => setTimeout(() => { img.src = still; }, 3000));
+    });
+  }
+
+  const hold = live("hold");
+  if (hold) {
+    const out = hold.querySelector("output")!;
+    const record = hold.parentElement!.querySelector<HTMLElement>(".record")!;
+    let held = false;
+    let since = 0;
+    let best = 0;
+    const seconds = () => (performance.now() - since) / 1000;
+    const tick = () => {
+      if (!held) return;
+      out.textContent = seconds().toFixed(2);
+      requestAnimationFrame(tick);
+    };
+    const down = () => {
+      if (held) return;
+      held = true;
+      since = performance.now();
+      hold.classList.add("on");
+      tick();
+    };
+    const up = () => {
+      if (!held) return;
+      held = false;
+      hold.classList.remove("on");
+      best = Math.max(best, seconds());
+      record.hidden = false;
+      record.querySelector("b")!.textContent = best.toFixed(2);
+    };
+    hold.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      hold.setPointerCapture(e.pointerId);
+      down();
+    });
+    for (const type of ["pointerup", "pointercancel", "lostpointercapture", "blur", "keyup"]) hold.addEventListener(type, up);
+    hold.addEventListener("keydown", (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); down(); } });
+    hold.addEventListener("contextmenu", (e) => e.preventDefault());
+  }
+
+  const counter = live("count");
+  if (counter) {
+    const out = counter.parentElement!.querySelector("output")!;
+    const digits = [...out.querySelectorAll("b")];
+    let count = 0;
+    let sound: HTMLAudioElement | undefined;
+    const show = () => {
+      [...String(count).padStart(4, "0")].forEach((n, i) => { digits[i].textContent = n; });
+      out.setAttribute("aria-label", String(count));
+    };
+    counter.addEventListener("click", () => {
+      count = (count + 1) % 10000;
+      show();
+      sound ??= new Audio(counter.dataset.sound);
+      sound.currentTime = 0;
+      sound.play().catch(() => {});
+    });
+    counter.parentElement!.querySelector(".reset")!.addEventListener("click", () => { count = 0; show(); });
+  }
+</script>

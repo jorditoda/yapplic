@@ -1,11 +1,9 @@
 ---
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import "@fontsource-variable/anybody/standard.css";
-import "@fontsource-variable/onest";
+import "@fontsource-variable/gabarito";
 import "../styles/styles.css";
-import displayLatin from "@fontsource-variable/anybody/files/anybody-latin-standard-normal.woff2?url";
-import textLatin from "@fontsource-variable/onest/files/onest-latin-wght-normal.woff2?url";
+import fontLatin from "@fontsource-variable/gabarito/files/gabarito-latin-wght-normal.woff2?url";
 import { defaultLocale, localePath, locales, stripLocale, useTranslations, type Locale } from "../i18n";
 
 interface Props {
@@ -82,9 +80,8 @@ const structuredData = {
       />
     ))}
 
-    <!-- Preload only the Latin file of each self-hosted font -->
-    <link rel="preload" href={displayLatin} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={textLatin} as="font" type="font/woff2" crossorigin />
+    <!-- Preload only the Latin file of the self-hosted font -->
+    <link rel="preload" href={fontLatin} as="font" type="font/woff2" crossorigin />
 
     <!-- Favicon -->
     <!-- Keep /favicon.ico in place: browsers and clients that probe the default
@@ -133,6 +130,10 @@ const structuredData = {
         var root = document.documentElement;
         root.classList.add(theme);
         root.style.colorScheme = theme;
+        // On a phone, only that phone's store button is shown (see StoreBadges)
+        var ua = navigator.userAgent;
+        if (/iPhone|iPad|iPod/.test(ua)) root.classList.add("ios");
+        else if (/Android/.test(ua)) root.classList.add("android");
       })();
     </script>
   </head>

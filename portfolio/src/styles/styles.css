@@ -1,15 +1,13 @@
-/* Quiet page, loud colour fields: the only colours are the apps' own. */
+/* One brand colour at the top; after that, the colour comes from the apps' own screens. */
 :root {
   --bg: #ffffff;
   --text: #000000;
   --muted: #55555c;
   --line: #d9d9de;
   --invert: #ffffff;
-  --hero: #ff6b66;
-  --hero-text: #000000;
   --gutter: clamp(1rem, 4vw, 4rem);
-  --font: "Onest Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --display: "Anybody Variable", "Arial Black", Arial, sans-serif;
+  --brand: #ffc929;
+  --font: "Gabarito Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 /* The inline script in BaseLayout always sets .light or .dark;
@@ -21,8 +19,6 @@
     --muted: #b4b4bd;
     --line: #38383f;
     --invert: #000000;
-    --hero: #000000;
-    --hero-text: #ff8a85;
   }
 }
 
@@ -32,38 +28,33 @@
   --muted: #b4b4bd;
   --line: #38383f;
   --invert: #000000;
-  --hero: #000000;
-  --hero-text: #ff8a85;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
 body {
   margin: 0;
-  font: 1.0625rem/1.55 var(--font);
+  font: 1.125rem/1.5 var(--font);
   background: var(--bg);
   color: var(--text);
 }
 
 h1, h2 {
   margin: 0;
-  font-family: var(--display);
-  line-height: 1.02;
+  line-height: 1.05;
   text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(2.25rem, 4.1vw, 5rem);
+  font-size: clamp(2.5rem, 4.6vw, 4.25rem);
   font-weight: 800;
-  font-stretch: 125%;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
 }
 
 h2 {
-  font-size: clamp(1.9rem, 3.4vw, 3rem);
+  font-size: clamp(2rem, 3vw, 2.75rem);
   font-weight: 750;
-  font-stretch: 115%;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
 }
 
 p { margin: 0; }
@@ -85,7 +76,27 @@ a:hover { text-decoration-thickness: 0.16em; }
   white-space: nowrap;
 }
 
+/* Phone frame, shared by screenshots and live screens */
+.phone {
+  --r: 44px;
+  --b: 9px;
+  flex: none;
+  padding: var(--b);
+  border-radius: var(--r);
+  background: #0b0b0c;
+  box-shadow: 0 0 0 1.5px #5d5f66, 0 1.5rem 2.5rem -1rem #0006;
+}
+
+.phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.phone > img { border-radius: calc(var(--r) - var(--b)); }
+
 .button {
+  border-radius: 10px;
   display: inline-block;
   padding: 0.75rem 1.25rem;
   background: var(--text);

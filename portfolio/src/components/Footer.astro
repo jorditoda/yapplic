@@ -35,13 +35,11 @@ const year = new Date().getFullYear();
     align-items: center;
     gap: 1.5rem 3rem;
     padding: 3rem var(--gutter);
-    background: #ffc93c;
-    color: #000;
+    border-top: 1px solid var(--line);
   }
 
   .footer-nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; }
   .footer-nav a { font-weight: 550; text-decoration: none; }
   .footer-nav a:hover, .footer-nav a[aria-current="page"] { text-decoration: underline; }
-  .footer .button { background: #000; color: #fff; }
-  .footer p { flex-basis: 100%; font-size: 0.9375rem; }
+  .footer p { flex-basis: 100%; color: var(--muted); font-size: 0.9375rem; }
 </style>

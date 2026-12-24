@@ -14,7 +14,11 @@ import rallyHudScreen from "../assets/screens/rallyhud-1.png";
 import sadTromboneScreen from "../assets/screens/sadtrombone-1.png";
 import pointerPointerScreen from "../assets/screens/pointerpointer-1.png";
 import holdKingScreen from "../assets/screens/holdking-1.png";
+import holdKingScreenCa from "../assets/screens/holdking-1-ca.png";
+import holdKingScreenEs from "../assets/screens/holdking-1-es.png";
 import likeThisScreen from "../assets/screens/likethis-1.png";
+import likeThisScreenCa from "../assets/screens/likethis-1-ca.png";
+import likeThisScreenEs from "../assets/screens/likethis-1-es.png";
 import vintageCounterScreen from "../assets/screens/vintagecounter-1.png";
 
 type Platform = "ios" | "android";
@@ -36,10 +40,8 @@ export interface App {
   link?: string;
   icon: ImageMetadata;
   screenshot: ImageMetadata;
-  /** Colour field behind the app, on the board and beside its details */
-  color: string;
-  /** Second colour, behind the app's text; black text and the store badges sit on it */
-  tint: string;
+  /** Same screen in other languages, where there is one */
+  localScreenshots?: Partial<Record<Locale, ImageMetadata>>;
 }
 
 /** Array order is page order. */
@@ -64,8 +66,6 @@ export const apps: App[] = [
     link: "https://dosi.yapplic.com",
     icon: dosiIcon,
     screenshot: dosiScreen,
-    color: "#FF8A3D",
-    tint: "#FFC08F",
   },
   {
     id: "rally-hud",
@@ -87,8 +87,6 @@ export const apps: App[] = [
     link: "https://rallyhud.yapplic.com",
     icon: rallyHudIcon,
     screenshot: rallyHudScreen,
-    color: "#0C1430",
-    tint: "#3DD6FF",
   },
   {
     id: "sad-trombone",
@@ -110,8 +108,6 @@ export const apps: App[] = [
     link: "https://sadtrombone.yapplic.com",
     icon: sadTromboneIcon,
     screenshot: sadTromboneScreen,
-    color: "#FFC93C",
-    tint: "#FFE487",
   },
   {
     id: "pointerpointer",
@@ -131,8 +127,6 @@ export const apps: App[] = [
     // Removed from both stores. Its landing page only offers downloads, so it is not linked either.
     icon: pointerPointerIcon,
     screenshot: pointerPointerScreen,
-    color: "#74B4F2",
-    tint: "#B5DAFF",
   },
   {
     id: "hold-king",
@@ -153,8 +147,7 @@ export const apps: App[] = [
     link: "https://holdking.yapplic.com",
     icon: holdKingIcon,
     screenshot: holdKingScreen,
-    color: "#FFD3CF",
-    tint: "#FF6B66",
+    localScreenshots: { ca: holdKingScreenCa, es: holdKingScreenEs },
   },
   {
     id: "like-this",
@@ -176,8 +169,7 @@ export const apps: App[] = [
     link: "https://someonelikethis.yapplic.com",
     icon: likeThisIcon,
     screenshot: likeThisScreen,
-    color: "#C9BBF7",
-    tint: "#E4DBFF",
+    localScreenshots: { ca: likeThisScreenCa, es: likeThisScreenEs },
   },
   {
     id: "vintage-counter",
@@ -198,7 +190,5 @@ export const apps: App[] = [
     link: "https://vintagecounter.yapplic.com",
     icon: vintageCounterIcon,
     screenshot: vintageCounterScreen,
-    color: "#4A3B2C",
-    tint: "#E8BC7E",
   },
 ];
