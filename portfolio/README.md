@@ -38,7 +38,7 @@ portfolio/
 │   ├── components/
 │   │   ├── About.astro   # about page content (receives lang)
 │   │   ├── CookieConsent.astro  # cookie notice; loads Google Analytics once accepted
-│   │   ├── Download.astro    # store badges, or the coming-soon notice
+│   │   ├── Download.astro    # store badges or coming-soon notice, and the app's website
 │   │   ├── Footer.astro
 │   │   ├── Header.astro  # nav + theme toggle + language switcher
 │   │   ├── Home.astro    # home page content (receives lang)
