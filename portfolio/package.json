@@ -18,9 +18,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@fontsource/gabarito": "^5.3.1",
-    "@types/qrcode": "^1.5.6",
     "opentype.js": "^2.0.0",
-    "qrcode": "^1.5.4",
     "typescript": "^5.9.3"
   },
   "engines": {
