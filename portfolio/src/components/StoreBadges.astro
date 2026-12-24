@@ -6,10 +6,9 @@ import { useTranslations, type Locale } from "../i18n";
 interface Props {
   app: App;
   lang: Locale;
-  small?: boolean;
 }
 
-const { app, lang, small = false } = Astro.props;
+const { app, lang } = Astro.props;
 const t = useTranslations(lang);
 
 // Official badges, unmodified, one folder per language.
@@ -36,7 +35,7 @@ const box = playBox[lang];
 ---
 
 {(app.appStore || app.playStore) && (
-  <div class:list={["store-badges", { small, both: app.appStore && app.playStore }]}>
+  <div class:list={["store-badges", { both: app.appStore && app.playStore }]}>
     {app.appStore && (
       <a class="apple" href={app.appStore} target="_blank" rel="noopener">
         <Image
@@ -74,8 +73,6 @@ const box = playBox[lang];
     height: calc(var(--badge) * var(--k));
     margin: calc(var(--badge) * var(--y)) calc(var(--badge) * var(--x));
   }
-
-  .small { --badge: 40px; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
 
   :global(.ios) .both .play,
   :global(.android) .both .apple { display: none; }

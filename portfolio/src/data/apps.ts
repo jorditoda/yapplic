@@ -26,6 +26,8 @@ type Platform = "ios" | "android";
 export interface App {
   /** kebab-case; used as the section anchor (/#dosi) */
   id: string;
+  /** Soft colour taken from the app itself; behind it in the strip and in its section */
+  soft: string;
   title: string;
   /** schema.org application type */
   category: string;
@@ -48,6 +50,7 @@ export interface App {
 export const apps: App[] = [
   {
     id: "dosi",
+    soft: "#FFE0CB",
     title: "Dosi",
     category: "EducationalApplication",
     tagline: {
@@ -69,6 +72,7 @@ export const apps: App[] = [
   },
   {
     id: "rally-hud",
+    soft: "#D3EAFB",
     title: "Rally HUD",
     category: "SportsApplication",
     tagline: {
@@ -90,6 +94,7 @@ export const apps: App[] = [
   },
   {
     id: "sad-trombone",
+    soft: "#FFEFB8",
     title: "Sad Trombone",
     category: "EntertainmentApplication",
     tagline: {
@@ -111,6 +116,7 @@ export const apps: App[] = [
   },
   {
     id: "pointerpointer",
+    soft: "#D6F0DF",
     title: "PointerPointer",
     category: "GameApplication",
     tagline: {
@@ -130,6 +136,7 @@ export const apps: App[] = [
   },
   {
     id: "hold-king",
+    soft: "#FFD9D6",
     title: "Hold King",
     category: "GameApplication",
     tagline: {
@@ -151,6 +158,7 @@ export const apps: App[] = [
   },
   {
     id: "like-this",
+    soft: "#E6DEFB",
     title: "Like This",
     category: "GameApplication",
     tagline: {
@@ -173,6 +181,7 @@ export const apps: App[] = [
   },
   {
     id: "vintage-counter",
+    soft: "#EADBC6",
     title: "Vintage Counter",
     category: "UtilitiesApplication",
     tagline: {

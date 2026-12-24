@@ -28,6 +28,8 @@ export const localeSwitchLabels: Record<Locale, string> = {
 };
 
 const en = {
+  "strip.prev": "Previous apps",
+  "strip.next": "More apps",
   "live.trombone": "Tap to play",
   "live.hold": "Hold the circle and don't let go",
   "live.holdIdle": "Hold",
@@ -88,6 +90,8 @@ const en = {
 type Dictionary = typeof en;
 
 const es: Dictionary = {
+  "strip.prev": "Apps anteriores",
+  "strip.next": "Más apps",
   "live.trombone": "Toca para que suene",
   "live.hold": "Mantén el círculo y no lo sueltes",
   "live.holdIdle": "Aguanta",
@@ -146,6 +150,8 @@ const es: Dictionary = {
 };
 
 const ca: Dictionary = {
+  "strip.prev": "Apps anteriors",
+  "strip.next": "Més apps",
   "live.trombone": "Toca perquè soni",
   "live.hold": "Mantén el dit al cercle i no el deixis anar",
   "live.holdIdle": "Aguanta",
