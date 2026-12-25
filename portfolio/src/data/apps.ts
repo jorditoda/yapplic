@@ -144,7 +144,7 @@ export const apps: App[] = [
   },
   {
     id: "hold-king",
-    soft: "#FFD9D6",
+    soft: "#D3DCFF",
     title: "Hold King",
     category: "GameApplication",
     tagline: {
@@ -153,9 +153,9 @@ export const apps: App[] = [
       ca: "Quant aguantes sense deixar anar el dit?",
     },
     details: {
-      en: "Put your finger on the circle and the clock starts. Beat your record, share it and climb the world ranking.",
-      es: "Pon el dedo en el círculo y empieza a correr el tiempo. Supera tu récord, compártelo y sube en el ranking mundial.",
-      ca: "Posa el dit al cercle i comença a córrer el temps. Supera el teu rècord, comparteix-lo i puja al rànquing mundial.",
+      en: "Press the red button and hold while the screen heats up. Beat your record, climb the world ranking or challenge your friends to a duel on the same phone.",
+      es: "Pulsa el botón rojo y aguanta mientras la pantalla se calienta. Supera tu récord, sube en el ranking mundial o reta a tus amigos a un duelo en el mismo móvil.",
+      ca: "Prem el botó vermell i aguanta mentre la pantalla s'escalfa. Supera el teu rècord, puja al rànquing mundial o repta els amics a un duel al mateix mòbil.",
     },
     platforms: ["android"],
     playStore: "https://play.google.com/store/apps/details?id=com.yapplic.hold_king",

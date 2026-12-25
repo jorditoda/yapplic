@@ -13,6 +13,14 @@ interface Props {
 
 const { app, lang } = Astro.props;
 const t = useTranslations(lang);
+
+// Hold King, drawn as the app draws it: twelve rays, ten lights around the button
+// (the top is left free for the crown) and the crown.
+const at = (angle: number, radius: number) => [Math.cos(angle) * radius, Math.sin(angle) * radius].map((n) => n.toFixed(1));
+const rays = Array.from({ length: 12 }, (_, i) => `M0 0L${at((i * Math.PI) / 6, 100)}L${at(((i + 0.5) * Math.PI) / 6, 100)}Z`).join("");
+const lights = Array.from({ length: 10 }, (_, i) => at(-Math.PI / 2 + 0.56 + (i * 2 * (Math.PI - 0.56)) / 9, 113));
+const crown = "M14 58 7 22 30 37 50 9 70 37 93 22 86 58Z";
+const tips = [[7, 19], [50, 8], [93, 19]];
 ---
 
 <div class:list={["phone", app]}>
@@ -25,10 +33,40 @@ const t = useTranslations(lang);
     )}
     {app === "hold-king" && (
       <>
+        <svg class="rays" viewBox="-100 -100 200 200" aria-hidden="true"><path d={rays} /></svg>
         <p class="bar">Hold King</p>
-        <button type="button" data-live="hold" aria-label={t("live.hold")}><output>{t("live.holdIdle")}</output></button>
-        <p>{t("live.hold")}</p>
-        <p class="record" hidden>{t("live.record")}: <b></b> s</p>
+        <div class="arcade">
+          <svg viewBox="-126 -184 252 310" aria-hidden="true">
+            <circle r="126" fill="#0b1647" />
+            {lights.map(([x, y]) => <circle class="light" cx={x} cy={y} r="6" />)}
+            <circle cy="7" r="93" fill="#b3202f" />
+            <g class="face">
+              <circle r="93" fill="#ff4d4f" />
+              <path d="M-67.5-42.9A80 80 0 0 1-5-79.8" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="5.6" stroke-linecap="round" />
+            </g>
+            <g transform="translate(-52 -184) scale(1.04)">
+              <g class="crown">
+                <g fill="#0b1647" stroke="#0b1647" stroke-width="7" stroke-linejoin="round">
+                  <path d={crown} />
+                  <rect x="12" y="55" width="76" height="14" rx="5" />
+                  {tips.map(([x, y]) => <circle cx={x} cy={y} r="6.5" />)}
+                </g>
+                <g class="gold">
+                  <path d={crown} fill="#ffc93c" />
+                  {tips.map(([x, y]) => <circle cx={x} cy={y} r="6.5" fill="#ffc93c" />)}
+                  <path d="M50 9 70 37 93 22 86 58H50Z" fill="#c98a12" opacity=".35" />
+                  <rect x="12" y="55" width="76" height="14" rx="5" fill="#c98a12" />
+                  <circle cx="50" cy="62" r="4.5" fill="#ff4d4f" />
+                  <circle cx="29" cy="62" r="3.2" fill="#fff" />
+                  <circle cx="71" cy="62" r="3.2" fill="#fff" />
+                </g>
+              </g>
+            </g>
+          </svg>
+          <button type="button" data-live="hold" aria-label={t("live.hold")}><span class="time">{[..."0.00"].map((n) => <i>{n}</i>)}</span></button>
+        </div>
+        <p class="hint" data-short={t("live.tooShort")}>{t("live.hold")}</p>
+        <p class="record" role="status"><span hidden>{t("live.record")}: <b></b> s</span></p>
       </>
     )}
     {app === "vintage-counter" && (
@@ -42,6 +80,13 @@ const t = useTranslations(lang);
 </div>
 
 <style>
+  @font-face {
+    font-family: "Rubik Hold King";
+    src: url("../assets/fonts/rubik.woff2") format("woff2");
+    font-weight: 300 900;
+    font-display: swap;
+  }
+
   .screen {
     container-type: inline-size;
     display: flex;
@@ -75,24 +120,33 @@ const t = useTranslations(lang);
   .sad-trombone em { font-size: 6cqw; font-weight: 600; }
   .sad-trombone button:focus-visible { outline-offset: -6px; }
 
-  .hold-king .screen { background: #fff; color: #1d1b20; }
-  .hold-king p { margin: 0; padding: 0 8cqw; font-size: 5.5cqw; }
-  .hold-king .bar { position: absolute; inset: 0 0 auto; padding: 9cqw 6cqw 5cqw; background: #f8f9ff; font-size: 6cqw; text-align: left; }
-  .hold-king button {
-    width: 56cqw;
-    height: 56cqw;
-    margin-bottom: 12cqw;
-    border-radius: 50%;
-    background: #448aff;
-    color: #fff;
-    font-size: 10cqw;
-    font-variant-numeric: tabular-nums;
-    touch-action: none;
-    transition: transform 0.15s, background 0.15s;
-  }
-  .hold-king button.on { background: #ff5252; transform: scale(1.08); }
-  .hold-king button:focus-visible { outline-color: #1d1b20; }
-  .hold-king .record { margin-top: 3cqw; }
+  /* Measures are those of the app on a 402 px wide phone. */
+  .hold-king .screen { background: #2145c4; color: #fff; font-family: "Rubik Hold King", system-ui, sans-serif; }
+  .hold-king .rays { position: absolute; left: 50%; top: 45.5%; width: 500cqw; height: 500cqw; margin: -250cqw; fill: #fff; opacity: 0.06; pointer-events: none; }
+  .hold-king p { position: relative; margin: 0; padding: 0 6cqw; font-size: 5.5cqw; line-height: 1.3; font-weight: 500; }
+  .hold-king .bar { position: absolute; inset: 0 0 auto; padding: 9cqw 6cqw 0; font-weight: 700; text-align: left; }
+  .arcade { position: relative; width: 62.7cqw; margin: 6cqw 0 9cqw; }
+  .arcade svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .arcade button { position: absolute; left: 50%; bottom: 6.5cqw; width: 49.7cqw; height: 49.7cqw; margin-left: -24.85cqw; border-radius: 50%; touch-action: none; }
+  .arcade button:focus-visible { outline: 3px solid #fff; outline-offset: 0; }
+  .light { fill: #3b4c93; }
+  .light.on { fill: #ffc93c; }
+  .face, .time { transform: translateY(-7px); transition: transform 0.09s; }
+  .on .face { transform: translateY(7px); }
+  .time { display: flex; justify-content: center; font-size: 13.9cqw; line-height: 1; font-weight: 700; transform: translateY(-1.7cqw); }
+  .on .time { transform: translateY(1.7cqw); }
+  /* Every digit takes the same width, so the time doesn't shake while it runs. */
+  .time :global(i) { width: 0.69em; font-style: normal; }
+  .time :global(i:nth-last-child(3)) { width: 0.3em; }
+  .time.long { font-size: 11cqw; }
+  .crown { transform-origin: 50px 72px; transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .unearned .crown { transform: scale(0.85); }
+  .unearned .gold { visibility: hidden; }
+  .hold-king .hint { min-height: 2.6em; text-wrap: balance; }
+  .hold-king .record { min-height: 10cqw; margin-top: 3cqw; font-size: 4cqw; }
+  .record span:not([hidden]) { display: inline-block; padding: 2cqw 4.5cqw; border-radius: 9cqw; background: #0b1647; color: #ffc93c; font-weight: 700; }
+  .record b { font-weight: inherit; }
+  @media (prefers-reduced-motion: reduce) { .face, .time, .crown { transition: none; } }
 
   .vintage-counter .screen { background: #2e2e2e; color: #fff; }
   .vintage-counter output { display: flex; gap: 2cqw; margin-bottom: 10cqw; }
@@ -132,36 +186,82 @@ const t = useTranslations(lang);
 
   const hold = live("hold");
   if (hold) {
-    const out = hold.querySelector("output")!;
-    const record = hold.parentElement!.querySelector<HTMLElement>(".record")!;
+    const arcade = hold.parentElement!;
+    const screen = arcade.parentElement!;
+    const time = hold.querySelector<HTMLElement>(".time")!;
+    const lights = arcade.querySelectorAll(".light");
+    const rays = screen.querySelector<SVGElement>(".rays")!;
+    const hint = screen.querySelector<HTMLElement>(".hint")!;
+    const hintText = hint.textContent!;
+    const record = screen.querySelector<HTMLElement>(".record span")!;
+    const calm = matchMedia("(prefers-reduced-motion: reduce)");
+    // The room heats up the longer you hold: seconds and colour, as in the app.
+    const heat: [number, number[]][] = [[0, [33, 69, 196]], [10, [90, 43, 176]], [30, [154, 31, 120]], [60, [163, 34, 27]]];
+    const colour = (s: number) => {
+      const next = heat.findIndex(([at]) => at > s);
+      if (next < 0) return `rgb(${heat[heat.length - 1][1]})`;
+      const [from, a] = heat[next - 1];
+      const [to, b] = heat[next];
+      return `rgb(${a.map((v, i) => Math.round(v + ((b[i] - v) * (s - from)) / (to - from)))})`;
+    };
     let held = false;
     let since = 0;
     let best = 0;
     const seconds = () => (performance.now() - since) / 1000;
+    const show = (s: number) => {
+      const text = s.toFixed(2);
+      time.replaceChildren(...[...text].map((n) => Object.assign(document.createElement("i"), { textContent: n })));
+      time.classList.toggle("long", text.length > 5);
+      // One light per second; all ten stay on for a second at 10, 20...
+      const whole = Math.floor(s);
+      const lit = whole && (whole % 10 || 10);
+      lights.forEach((light, i) => light.classList.toggle("on", i < lit));
+      // While playing, the crown has to be earned again.
+      arcade.classList.toggle("unearned", held && best > 0 && s <= best);
+    };
     const tick = () => {
       if (!held) return;
-      out.textContent = seconds().toFixed(2);
+      const s = seconds();
+      show(s);
+      screen.style.backgroundColor = colour(s);
+      if (!calm.matches) rays.style.transform = `rotate(${s / 6}rad)`;
       requestAnimationFrame(tick);
     };
     const down = () => {
       if (held) return;
       held = true;
       since = performance.now();
-      hold.classList.add("on");
+      hint.textContent = hintText;
+      arcade.classList.add("on");
       tick();
     };
     const up = () => {
       if (!held) return;
       held = false;
-      hold.classList.remove("on");
-      best = Math.max(best, seconds());
-      record.hidden = false;
+      const s = seconds();
+      arcade.classList.remove("on");
+      screen.style.backgroundColor = "";
+      // Anything under a second is an accidental tap, not a game.
+      if (s < 1) {
+        hint.textContent = hint.dataset.short!;
+        show(0);
+        return;
+      }
+      show(s);
+      best = Math.max(best, s);
       record.querySelector("b")!.textContent = best.toFixed(2);
+      record.hidden = false;
     };
     hold.addEventListener("pointerdown", (e) => {
-      if (e.button !== 0) return;
+      if (e.button !== 0 || !e.isPrimary) return;
       hold.setPointerCapture(e.pointerId);
       down();
+    });
+    // Sliding off the button ends the game, with the same slack as the app.
+    hold.addEventListener("pointermove", (e) => {
+      if (!held || !e.isPrimary) return;
+      const { left, top, width } = hold.getBoundingClientRect();
+      if (Math.hypot(e.clientX - left - width / 2, e.clientY - top - width / 2) > width * 0.62) up();
     });
     for (const type of ["pointerup", "pointercancel", "lostpointercapture", "blur", "keyup"]) hold.addEventListener(type, up);
     hold.addEventListener("keydown", (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); down(); } });
