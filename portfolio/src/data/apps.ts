@@ -224,7 +224,7 @@ export const apps: App[] = [
       ca: "Espera davant del semàfor de sortida, toca de seguida que es posi verd i mira el teu temps en mil·lisegons. Si t'avances, no compta.",
     },
     platforms: ["android"],
-    soon: true,
+    playStore: "https://play.google.com/store/apps/details?id=com.yapplic.reactiontime",
     link: "https://reactiontime.yapplic.com/en/",
     localLinks: {
       es: "https://reactiontime.yapplic.com/",
